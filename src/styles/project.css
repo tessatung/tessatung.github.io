@@ -1,6 +1,11 @@
 .project-page {
   --project-media-width: 958px;
   --project-text-width: 712px;
+  --project-body-width: var(--project-media-width);
+  --project-body-inset: 8%;
+  --project-sidebar-width: 0px;
+  --project-anchor-offset: 110px;
+  --project-muted: #5f5f5f;
   color: #444;
   font: 300 17px / 1.5 'Nunito Sans', sans-serif;
 }
@@ -10,7 +15,7 @@
   padding-block: 80px 32px;
 }
 .project-date {
-  color: #5f5f5f;
+  color: var(--project-muted);
   font: 600 14px / 1.4 Raleway, sans-serif;
 }
 .project-heading h1 {
@@ -19,14 +24,80 @@
 }
 .project-hero { width: 100%; }
 
+.project-meta-bar {
+  display: grid;
+  grid-template-columns:
+    var(--project-body-inset) var(--project-sidebar-width) minmax(0, 1fr)
+    [text-start] min(var(--project-text-width), var(--project-body-width), calc(100% - 2 * var(--project-body-inset) - var(--project-sidebar-width)))
+    minmax(0, 1fr) var(--project-body-inset) [cover-end];
+  border-bottom: 1px solid #f1f1f1;
+}
+.project-meta {
+  grid-column: text-start / cover-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding-block: 40px;
+}
+.project-meta--two-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.project-meta dt { color: #3a3939; font: 600 14px / 1.4 Raleway, sans-serif; }
+.project-meta dd { margin: 6px 0 0; color: var(--project-muted); font-size: 15px; }
+
+.project-body {
+  margin-inline: var(--project-body-inset);
+  padding-block: 56px 120px;
+}
+.project-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8e9eb;
+  font-size: 14px;
+}
+.project-contents a {
+  display: block;
+  width: fit-content;
+  padding-bottom: 10px;
+  color: var(--project-muted);
+  text-decoration: none;
+}
+.project-contents a:hover, .project-contents a[aria-current] {
+  color: #3a3939;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.project-story {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--project-body-width);
+  margin-inline: auto;
+}
+.project-story :is(h2, section)[id] { scroll-margin-top: var(--project-anchor-offset); }
+
+@media (min-width: 1280px) {
+  .project-page { --project-sidebar-width: 200px; }
+  .project-body {
+    display: grid;
+    grid-template-columns: var(--project-sidebar-width) minmax(0, 1fr);
+  }
+  .project-contents {
+    position: sticky;
+    top: 128px;
+    align-self: start;
+    display: block;
+    margin: 0;
+    padding: 0 16px 0 0;
+    border: 0;
+  }
+}
+
 .project-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: var(--project-media-width);
-  margin-inline: auto;
-  padding-block: 40px 120px;
 }
 .project-content > :is(p, h2, h3, ul, ol, blockquote, .case-spacer) {
   width: 100%;
@@ -39,6 +110,7 @@
 }
 .project-content h2 { margin-block: 80px 10px; }
 .project-content h3 { margin-block: 14px 6px; }
+.project-content > :is(h2, blockquote):first-child { margin-top: 0; }
 :is(.project-content, .project-prose) h3 { font-size: 20px; }
 .project-content p { margin-bottom: 20px; }
 .project-content ul, .project-content ol {
@@ -82,17 +154,27 @@
 .case-spacer { height: 1.5em; margin-bottom: 20px; }
 
 @media (max-width: 991px) {
+  .project-page { --project-anchor-offset: 76px; }
   .project-heading h1 { font-size: 40px; }
-  .project-content { padding-block: 0 100px; }
+  .project-meta { gap: 16px; }
+  .project-body { padding-block: 48px 100px; }
   :is(.project-content, .project-prose) h2 { font-size: 1.4rem; }
   .project-content h3, .project-content ol { width: 90%; }
 }
 
 @media (max-width: 767px) {
   .project-page { font-size: 14px; padding-bottom: 40px; }
-  .project-content { padding-top: 40px; }
   :is(.project-content, .project-prose) h2 { font-size: 1.2rem; }
   :is(.project-content, .project-prose) h3 { font-size: 1rem; }
+}
+
+@media (max-width: 520px) {
+  .project-meta { grid-template-columns: minmax(0, 1fr); padding-block: 28px; }
+}
+
+@media print {
+  .project-contents { display: none; }
+  .project-body { display: block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

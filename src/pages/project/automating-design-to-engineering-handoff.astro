@@ -1,92 +1,95 @@
 ---
-import SiteShell from '../../layouts/SiteShell.astro';
-import '../../styles/project.css';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+const sections = {
+  overview: 'Overview',
+  problem: 'Background',
+  'early-conversations-with-engineering': 'Early Conversations with Engineering',
+  workflow: 'A New Direction Emerges',
+  'moving-toward-a-concrete-solution': 'Moving Toward a Concrete Solution',
+  outcome: 'Outcome',
+  'what-followed': 'What Followed',
+};
 ---
 
-<SiteShell title="Design-to-Engineering Handoff | Tessa Tung" description="How Tessa Tung redesigned asset delivery for white-label app projects.">
-  <article class="site-width project-page">
-    <div class="project-intro">
-      <header class="project-heading">
-        <p class="project-date">April 2025</p>
-        <h1>Design-to-Engineering Handoff</h1>
-      </header>
-      <img class="project-hero" src="/images/handoff-hero.png" width="2720" height="1160" alt="" fetchpriority="high" />
-    </div>
-    <div class="project-content">
-      <blockquote>"What started as a delivery pain point became a reusable foundation for white-label development."</blockquote>
-      <h2>Overview</h2>
-      <p>This case describes how I identified and resolved a recurring delivery bottleneck in white-label app projects by redesigning the asset handoff system between design and engineering.</p>
-      <p>I worked closely with the app development team to understand their workflow constraints, explored alternative delivery models, and helped implement a scalable, automation-friendly solution. The result was a significant reduction in delivery time, fewer handoff errors, and a foundation that supported future white-label expansion.</p>
-      <h2 id="problem">Background</h2>
-      <p>As white-label projects increased, I noticed a recurring issue in how design assets were delivered to engineering.</p>
-      <p>The standard workflow involved uploading finalized Figma files to Zeplin, then having engineers manually download assets page by page. In practice, this process was both slow and error-prone—especially under frequent requirement changes.</p>
-      <figure>
-        <img src="/images/handoff-previous.png" width="1916" height="652" alt="Original design-to-engineering asset delivery workflow" loading="lazy" />
-      </figure>
-      <p>From the design side, the overhead started even earlier:</p>
-      <ul>
-        <li>each project required careful renaming of pages to avoid overwriting assets from other white-label apps</li>
-        <li>assets had to be reorganized again after uploading to Zeplin</li>
-        <li>multiple rounds of verification were needed to ensure nothing was missing</li>
-      </ul>
-      <p>As project volume grew, it became clear that this was not a one-off inefficiency, but a structural problem in the delivery system.</p>
-      <h2>Early Conversations with Engineering</h2>
-      <p>Before proposing a solution, I wanted to understand how the development team actually worked.</p>
-      <p>I initiated a walkthrough session with the app engineers to explore using Figma Dev Mode and plugins directly, with the goal of reducing reliance on Zeplin. During these discussions, engineers shared candid feedback:</p>
-      <ul>
-        <li>Zeplin still felt more intuitive for checking padding, colors, and downloading images</li>
-        <li>Figma introduced a higher learning curve</li>
-        <li>minimizing cognitive and onboarding cost was a priority</li>
-      </ul>
-      <p>At this stage, it became clear that the resistance wasn’t about rejecting change—it was about usability and efficiency from the engineering perspective.</p>
-      <h2 id="workflow">A New Direction Emerges</h2>
-      <p>Following the initial sessions, an engineer proposed an alternative approach:<br /><em>using a Python script to sync and download all project assets from a single URL</em>.</p>
-      <p>This approach required more upfront structure—consistent file organization and naming—but made full automation possible. Engineers would no longer need to download assets page by page, and designers would no longer need to upload files to Zeplin.</p>
-      <p>From a system perspective, this was a far more scalable direction.</p>
-      <h2>Moving Toward a Concrete Solution</h2>
-      <p>To validate this approach, I worked with engineers to audit asset usage in recent white-label projects—focusing on the images and icons replaced by each brand.</p>
-      <p>Based on this audit, we now have a clearer direction:</p>
-      <ul>
-        <li>Identify asset patterns that can be reused across projects</li>
-        <li>Establish dedicated asset templates to make deliverables clearer</li>
-        <li>Defined a naming system aligned with engineering workflows</li>
-        <li>End-to-end validation of the entire workflow on active projects</li>
-      </ul>
-      <h3 id="template">Dedicated Assets Template</h3>
-      <p>I created a dedicated asset template in Figma covering both images and icons.</p>
-      <p>For images—especially logos with multiple formats and sizes—the template includes UI references to clarify where and how each asset is used across screens.</p>
-      <p>This structure clearly separates implementation-ready assets from visual UI references, allowing engineers to understand what should be built while enabling designers to quickly verify where updated logos or images appear in the UI.</p>
-      <figure>
-        <img src="/images/handoff-template.png" width="1916" height="992" alt="Figma template with brand images and their screen references" loading="lazy" />
-      </figure>
-      <p><em>Because the app is built with native iOS and Android architectures, icons are managed as two platform-specific sets.</em> To ensure consistency and scalability across platforms, I defined a unified naming logic that could adapt to each platform’s technical constraints.</p>
-      <p>Icons were first grouped by functional and visual attributes—including type, style, color, two-tone, and size—to establish a clear and extensible naming structure.</p>
-      <ul>
-        <li>For iOS, size was included (e.g. ic_earn_outlined_primary1_2tone_36x36).</li>
-        <li>For Android, size was excluded since icons are implemented as SVGs.</li>
-      </ul>
-      <figure>
-        <img src="/images/handoff-icons.png" width="1916" height="486" alt="Figma template showing grouped and named platform icons" loading="lazy" />
-      </figure>
-      <p>By formalizing naming rules and platform-specific conventions, the team moved from managing icons as individual files to reasoning about them as a coherent system.</p>
-      <p>This shift laid the foundation for more predictable and scalable asset delivery.</p>
-      <h2 id="outcome">Outcome</h2>
-      <h3>Team Efficiency</h3>
-      <p><strong>The redesigned system resulted in a more predictable and reliable handoff process for both design and engineering.</strong></p>
-      <ul>
-        <li>Engineering reduced asset download time from 4–6 hours to ~20 minutes (≈92–94% time savings)</li>
-        <li>Design eliminated the need to prepare and upload delivery files to Zeplin, saving at least 3 hours per project</li>
-        <li>The shared asset template reduced back-and-forth communication and prevented missing or duplicated assets by making asset ownership explicit</li>
-      </ul>
-      <h3>Business Impact</h3>
-      <p>The redesigned asset delivery system supported the broader goal of faster, more predictable white-label app launches, <em>enabling the team to deliver standardized apps within a single day.</em></p>
-      <h2>What Followed</h2>
-      <p>This system-level improvement unlocked further optimization:</p>
-      <ul>
-        <li>When the app team introduced a new white-label architecture and migrated existing apps, the asset template significantly reduced maintenance effort</li>
-      </ul>
-    </div>
-  </article>
-</SiteShell>
-
-<script src="../../scripts/project-entrance.ts"></script>
+<ProjectLayout
+  title="Design-to-Engineering Handoff"
+  description="How Tessa Tung redesigned asset delivery for white-label app projects."
+  date="April 2025"
+  sections={sections}
+  meta={{ role: 'Product Designer', collaboration: 'App development team', scope: 'White-label app asset delivery' }}
+  cover={{ src: '/images/handoff-hero.png', width: 2720, height: 1160 }}
+>
+  <blockquote>"What started as a delivery pain point became a reusable foundation for white-label development."</blockquote>
+  <h2 id="overview">{sections.overview}</h2>
+  <p>This case describes how I identified and resolved a recurring delivery bottleneck in white-label app projects by redesigning the asset handoff system between design and engineering.</p>
+  <p>I worked closely with the app development team to understand their workflow constraints, explored alternative delivery models, and helped implement a scalable, automation-friendly solution. The result was a significant reduction in delivery time, fewer handoff errors, and a foundation that supported future white-label expansion.</p>
+  <h2 id="problem">{sections.problem}</h2>
+  <p>As white-label projects increased, I noticed a recurring issue in how design assets were delivered to engineering.</p>
+  <p>The standard workflow involved uploading finalized Figma files to Zeplin, then having engineers manually download assets page by page. In practice, this process was both slow and error-prone—especially under frequent requirement changes.</p>
+  <figure>
+    <img src="/images/handoff-previous.png" width="1916" height="652" alt="Original design-to-engineering asset delivery workflow" loading="lazy" />
+  </figure>
+  <p>From the design side, the overhead started even earlier:</p>
+  <ul>
+    <li>each project required careful renaming of pages to avoid overwriting assets from other white-label apps</li>
+    <li>assets had to be reorganized again after uploading to Zeplin</li>
+    <li>multiple rounds of verification were needed to ensure nothing was missing</li>
+  </ul>
+  <p>As project volume grew, it became clear that this was not a one-off inefficiency, but a structural problem in the delivery system.</p>
+  <h2 id="early-conversations-with-engineering">{sections['early-conversations-with-engineering']}</h2>
+  <p>Before proposing a solution, I wanted to understand how the development team actually worked.</p>
+  <p>I initiated a walkthrough session with the app engineers to explore using Figma Dev Mode and plugins directly, with the goal of reducing reliance on Zeplin. During these discussions, engineers shared candid feedback:</p>
+  <ul>
+    <li>Zeplin still felt more intuitive for checking padding, colors, and downloading images</li>
+    <li>Figma introduced a higher learning curve</li>
+    <li>minimizing cognitive and onboarding cost was a priority</li>
+  </ul>
+  <p>At this stage, it became clear that the resistance wasn’t about rejecting change—it was about usability and efficiency from the engineering perspective.</p>
+  <h2 id="workflow">{sections.workflow}</h2>
+  <p>Following the initial sessions, an engineer proposed an alternative approach:<br /><em>using a Python script to sync and download all project assets from a single URL</em>.</p>
+  <p>This approach required more upfront structure—consistent file organization and naming—but made full automation possible. Engineers would no longer need to download assets page by page, and designers would no longer need to upload files to Zeplin.</p>
+  <p>From a system perspective, this was a far more scalable direction.</p>
+  <h2 id="moving-toward-a-concrete-solution">{sections['moving-toward-a-concrete-solution']}</h2>
+  <p>To validate this approach, I worked with engineers to audit asset usage in recent white-label projects—focusing on the images and icons replaced by each brand.</p>
+  <p>Based on this audit, we now have a clearer direction:</p>
+  <ul>
+    <li>Identify asset patterns that can be reused across projects</li>
+    <li>Establish dedicated asset templates to make deliverables clearer</li>
+    <li>Defined a naming system aligned with engineering workflows</li>
+    <li>End-to-end validation of the entire workflow on active projects</li>
+  </ul>
+  <h3 id="template">Dedicated Assets Template</h3>
+  <p>I created a dedicated asset template in Figma covering both images and icons.</p>
+  <p>For images—especially logos with multiple formats and sizes—the template includes UI references to clarify where and how each asset is used across screens.</p>
+  <p>This structure clearly separates implementation-ready assets from visual UI references, allowing engineers to understand what should be built while enabling designers to quickly verify where updated logos or images appear in the UI.</p>
+  <figure>
+    <img src="/images/handoff-template.png" width="1916" height="992" alt="Figma template with brand images and their screen references" loading="lazy" />
+  </figure>
+  <p><em>Because the app is built with native iOS and Android architectures, icons are managed as two platform-specific sets.</em> To ensure consistency and scalability across platforms, I defined a unified naming logic that could adapt to each platform’s technical constraints.</p>
+  <p>Icons were first grouped by functional and visual attributes—including type, style, color, two-tone, and size—to establish a clear and extensible naming structure.</p>
+  <ul>
+    <li>For iOS, size was included (e.g. ic_earn_outlined_primary1_2tone_36x36).</li>
+    <li>For Android, size was excluded since icons are implemented as SVGs.</li>
+  </ul>
+  <figure>
+    <img src="/images/handoff-icons.png" width="1916" height="486" alt="Figma template showing grouped and named platform icons" loading="lazy" />
+  </figure>
+  <p>By formalizing naming rules and platform-specific conventions, the team moved from managing icons as individual files to reasoning about them as a coherent system.</p>
+  <p>This shift laid the foundation for more predictable and scalable asset delivery.</p>
+  <h2 id="outcome">{sections.outcome}</h2>
+  <h3>Team Efficiency</h3>
+  <p><strong>The redesigned system resulted in a more predictable and reliable handoff process for both design and engineering.</strong></p>
+  <ul>
+    <li>Engineering reduced asset download time from 4–6 hours to ~20 minutes (≈92–94% time savings)</li>
+    <li>Design eliminated the need to prepare and upload delivery files to Zeplin, saving at least 3 hours per project</li>
+    <li>The shared asset template reduced back-and-forth communication and prevented missing or duplicated assets by making asset ownership explicit</li>
+  </ul>
+  <h3>Business Impact</h3>
+  <p>The redesigned asset delivery system supported the broader goal of faster, more predictable white-label app launches, <em>enabling the team to deliver standardized apps within a single day.</em></p>
+  <h2 id="what-followed">{sections['what-followed']}</h2>
+  <p>This system-level improvement unlocked further optimization:</p>
+  <ul>
+    <li>When the app team introduced a new white-label architecture and migrated existing apps, the asset template significantly reduced maintenance effort</li>
+  </ul>
+</ProjectLayout>

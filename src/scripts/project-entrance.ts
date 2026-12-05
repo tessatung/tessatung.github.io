@@ -1,4 +1,6 @@
-if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+const project = document.querySelector('[data-project-entrance]');
+
+if (project && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
@@ -8,5 +10,6 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     }
   });
 
-  document.querySelectorAll('.project-intro, .project-content').forEach((element) => observer.observe(element));
+  project.querySelectorAll(':scope > .project-intro, :scope > .project-body > .project-content')
+    .forEach((element) => observer.observe(element));
 }

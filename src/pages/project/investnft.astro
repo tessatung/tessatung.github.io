@@ -1,45 +1,46 @@
 ---
-import SiteShell from '../../layouts/SiteShell.astro';
-import '../../styles/project.css';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+const sections = {
+  overview: 'Overview',
+  homepage: 'Homepage',
+  'nft-minting': 'NFT Minting',
+  'my-nft': 'My NFT',
+  about: 'About',
+};
 ---
 
-<SiteShell title="InvestNFT | Tessa Tung" description="Homepage and NFT minting, staking, and claiming flows designed for InvestNFT.">
-  <article class="site-width project-page">
-    <div class="project-intro">
-      <header class="project-heading">
-        <p class="project-date">March 2022 – May 2022</p>
-        <h1>InvestNFT</h1>
-      </header>
-      <img class="project-hero" src="/images/investnft-hero.png" width="2752" height="1040" alt="" fetchpriority="high" />
-    </div>
-    <div class="project-content">
-      <h2>Overview</h2>
-      <p>A web and product design project for InvestNFT, a blockchain platform enabling users to participate in NFT minting, staking, and reward claiming. I focused on designing key user flows and visual experiences across the main platform and staking-related features, improving clarity and usability of on-chain asset interactions.</p>
-      <h2>Homepage</h2>
-      <figure>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/images/investnft-home-poster.webp" />
-          <img src="/images/investnft-home-motion.webp" width="1920" height="1138" alt="Animation of the InvestNFT homepage hero" loading="lazy" />
-        </picture>
-      </figure>
-      <figure>
-        <img src="/images/investnft-homepage.png" width="1916" height="2704" alt="Full InvestNFT homepage design" loading="lazy" />
-      </figure>
-      <h2>NFT Minting</h2>
-      <figure>
-        <img src="/images/investnft-minting.png" width="1916" height="1616" alt="InvestNFT minting interface and states" loading="lazy" />
-      </figure>
-      <h2>My NFT</h2>
-      <figure>
-        <img src="/images/investnft-my-nft.png" width="1916" height="632" alt="My NFT page and controls" loading="lazy" />
-      </figure>
-      <h2>About</h2>
-      <figure>
-        <img src="/images/investnft-about.png" width="1916" height="2060" alt="InvestNFT About page" loading="lazy" />
-      </figure>
-      <div class="case-spacer" aria-hidden="true"></div>
-    </div>
-  </article>
-</SiteShell>
-
-<script src="../../scripts/project-entrance.ts"></script>
+<ProjectLayout
+  title="InvestNFT"
+  description="Homepage and NFT minting, staking, and claiming flows designed for InvestNFT."
+  date="March 2022 – May 2022"
+  sections={sections}
+  meta={{ role: 'Web and Product Designer', scope: 'Homepage, NFT minting, staking, and claiming' }}
+  cover={{ src: '/images/investnft-hero.png', width: 2752, height: 1040 }}
+>
+  <h2 id="overview">{sections.overview}</h2>
+  <p>A web and product design project for InvestNFT, a blockchain platform enabling users to participate in NFT minting, staking, and reward claiming. I focused on designing key user flows and visual experiences across the main platform and staking-related features, improving clarity and usability of on-chain asset interactions.</p>
+  <h2 id="homepage">{sections.homepage}</h2>
+  <figure>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/images/investnft-home-poster.webp" />
+      <img src="/images/investnft-home-motion.webp" width="1920" height="1138" alt="Animation of the InvestNFT homepage hero" loading="lazy" />
+    </picture>
+  </figure>
+  <figure>
+    <img src="/images/investnft-homepage.png" width="1916" height="2704" alt="Full InvestNFT homepage design" loading="lazy" />
+  </figure>
+  <h2 id="nft-minting">{sections['nft-minting']}</h2>
+  <figure>
+    <img src="/images/investnft-minting.png" width="1916" height="1616" alt="InvestNFT minting interface and states" loading="lazy" />
+  </figure>
+  <h2 id="my-nft">{sections['my-nft']}</h2>
+  <figure>
+    <img src="/images/investnft-my-nft.png" width="1916" height="632" alt="My NFT page and controls" loading="lazy" />
+  </figure>
+  <h2 id="about">{sections.about}</h2>
+  <figure>
+    <img src="/images/investnft-about.png" width="1916" height="2060" alt="InvestNFT About page" loading="lazy" />
+  </figure>
+  <div class="case-spacer" aria-hidden="true"></div>
+</ProjectLayout>

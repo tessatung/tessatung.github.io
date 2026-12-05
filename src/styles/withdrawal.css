@@ -1,12 +1,10 @@
 .withdrawal {
-  --withdrawal-inset: 8%;
-  --withdrawal-sidebar-width: 0px;
-  --withdrawal-muted: #5f5f5f;
+  --project-body-width: var(--project-text-width);
   --withdrawal-line: #e8e9eb;
   --withdrawal-wash: #f7f7f7;
 }
 .withdrawal .eyebrow {
-  color: var(--withdrawal-muted);
+  color: var(--project-muted);
   font: 600 14px / 1.4 Raleway, sans-serif;
 }
 .withdrawal h4 {
@@ -68,82 +66,11 @@
   content: counter(step, decimal-leading-zero);
 }
 
-.withdrawal-body { margin-inline: var(--withdrawal-inset); }
-.withdrawal-meta-bar {
-  display: grid;
-  grid-template-columns:
-    var(--withdrawal-inset) var(--withdrawal-sidebar-width) minmax(0, 1fr)
-    [story-start] min(var(--project-text-width), calc(100% - 2 * var(--withdrawal-inset) - var(--withdrawal-sidebar-width)))
-    minmax(0, 1fr) var(--withdrawal-inset) [cover-end];
-  border-bottom: 1px solid #f1f1f1;
-}
-.withdrawal-meta {
-  grid-column: story-start / cover-end;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-  gap: 24px;
-  margin: 0;
-  padding-block: 40px;
-}
-.withdrawal-meta dt { color: #3a3939; font: 600 14px / 1.4 Raleway, sans-serif; }
-.withdrawal-meta dd { margin: 6px 0 0; color: var(--withdrawal-muted); font-size: 15px; }
-
-.withdrawal-layout {
-  padding-block: 56px 120px;
-}
-.withdrawal-contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  padding-bottom: 14px;
-  margin-bottom: 32px;
-  border-bottom: 1px solid var(--withdrawal-line);
-  font-size: 14px;
-}
-.withdrawal-contents a {
-  display: block;
-  width: fit-content;
-  padding-bottom: 10px;
-  color: var(--withdrawal-muted);
-  text-decoration: none;
-}
-.withdrawal-contents a:hover, .withdrawal-contents a[aria-current] {
-  color: #3a3939;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-.withdrawal-story-wrap {
-  display: grid;
-  justify-items: center;
-}
-.withdrawal-story {
-  width: 100%;
-  max-width: var(--project-text-width);
-}
-@media screen and (min-width: 1280px) {
-  .withdrawal { --withdrawal-sidebar-width: 200px; }
-  .withdrawal-layout {
-    display: grid;
-    grid-template-columns: var(--withdrawal-sidebar-width) minmax(0, 1fr);
-  }
-  .withdrawal-story-wrap { grid-area: 1 / 2; }
-  .withdrawal-contents {
-    grid-area: 1 / 1;
-    position: sticky;
-    top: 128px;
-    align-self: start;
-    justify-self: start;
-    display: block;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-}
-.withdrawal-story section { margin-bottom: 80px; scroll-margin-top: 110px; }
-.withdrawal-story section:last-child { margin-bottom: 0; }
-.withdrawal-story h2 { margin-bottom: 10px; }
-.withdrawal-story h3 { margin-bottom: 6px; }
-.withdrawal-story p + p { margin-top: 20px; }
+.withdrawal .project-prose section { margin-bottom: 80px; }
+.withdrawal .project-prose section:last-child { margin-bottom: 0; }
+.withdrawal .project-prose h2 { margin-bottom: 10px; }
+.withdrawal .project-prose h3 { margin-bottom: 6px; }
+.withdrawal .project-prose p + p { margin-top: 20px; }
 #withdrawal-top { scroll-margin-top: 80px; }
 
 .comparison-grid {
@@ -163,8 +90,8 @@
   border: 1px solid var(--withdrawal-line);
   border-radius: 6px;
 }
-.withdrawal-story .problem-list h3 { margin-bottom: 8px; font-size: 16px; }
-.problem-list p { color: var(--withdrawal-muted); }
+.withdrawal .project-prose .problem-list h3 { margin-bottom: 8px; font-size: 16px; }
+.problem-list p { color: var(--project-muted); }
 .problem-list li { padding-block: 28px; }
 .problem-list li + li { border-top: 1px solid var(--withdrawal-line); }
 .problem-list li::before { padding-top: 2px; }
@@ -206,7 +133,7 @@
   border: 1px solid var(--withdrawal-line);
   border-radius: 999px;
   background: var(--withdrawal-wash);
-  color: var(--withdrawal-muted);
+  color: var(--project-muted);
   font: 600 13px / 1.4 Raleway, sans-serif;
 }
 .decision-label span {
@@ -221,12 +148,9 @@
   list-style: none;
   font-size: 14px;
 }
-.review-grid span { display: block; color: var(--withdrawal-muted); }
+.review-grid span { display: block; color: var(--project-muted); }
 
 @media (max-width: 991px) {
-  .withdrawal-layout { padding-block: 48px 100px; }
-  .withdrawal-story section { scroll-margin-top: 76px; }
-  .withdrawal-meta { gap: 16px; }
   .comparison { padding: 14px; }
   .comparison-panel, .review-grid li { padding: 16px; }
   .problem-panel { padding-inline: 22px; }
@@ -234,16 +158,14 @@
 }
 @media (max-width: 767px) {
   .withdrawal-hero { grid-template-columns: 1fr; gap: 22px; padding: 24px; }
-  .withdrawal-story section { margin-bottom: 56px; }
+  .withdrawal .project-prose section { margin-bottom: 56px; }
 }
 @media (max-width: 520px) {
-  .withdrawal-meta, .comparison-grid, .review-grid {
+  .comparison-grid, .review-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .withdrawal-meta { padding-block: 28px; }
 }
 @media print {
   .withdrawal { padding: 0; }
-  .withdrawal-contents { display: none; }
   .withdrawal figure { break-inside: avoid; }
 }

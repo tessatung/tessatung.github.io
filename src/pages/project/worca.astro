@@ -1,60 +1,60 @@
 ---
-import SiteShell from '../../layouts/SiteShell.astro';
-import '../../styles/project.css';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+const sections = {
+  referrals: 'Referral Program',
+  advisor: 'Advisor',
+  blog: 'Blog',
+  talent: 'For Talent',
+};
 ---
 
-<SiteShell title="Worca | Tessa Tung" description="Worca website design for the Referral Program, Advisor, Blog, and For Talent pages.">
-  <article class="site-width project-page">
-    <div class="project-intro">
-      <header class="project-heading">
-        <p class="project-date">March 2023 – September 2024</p>
-        <h1>Worca</h1>
-      </header>
-      <img class="project-hero" src="/images/worca-hero.png" width="2752" height="1040" alt="" fetchpriority="high" />
-    </div>
-    <div class="project-content">
-      <h2 id="referrals">Referral Program</h2>
-      <figure>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/images/worca-referral-poster.webp" />
-          <img src="/images/worca-referral-hero.webp" width="1600" height="905" alt="Animation of the Worca referral program hero" loading="lazy" />
-        </picture>
-      </figure>
-      <figure>
-        <img src="/images/worca-referral.png" width="1916" height="2196" alt="Full Worca Referral Program page" loading="lazy" />
-      </figure>
-      <h2 id="advisor">Advisor</h2>
-      <figure>
-        <img src="/images/worca-advisor.png" width="1916" height="4402" alt="Full Worca Advisor page" loading="lazy" />
-      </figure>
-      <h2 id="blog">Blog</h2>
-      <figure>
-        <img src="/images/worca-blog.png" width="1916" height="2178" alt="Full Worca Blog page" loading="lazy" />
-      </figure>
-      <figure class="detail-figure">
-        <img src="/images/worca-blog-tags.png" width="2160" height="1127" alt="Worca Blog cards with topic tags" loading="lazy" />
-        <figcaption>Finsweet - <a href="https://finsweet.com/attributes/cms-nest">CMS Nest</a> (Nest multiple Collections on a page)</figcaption>
-      </figure>
-      <div class="case-spacer" aria-hidden="true"></div>
-      <figure class="detail-figure">
-        <img src="/images/worca-blog-truncation.png" width="2160" height="1127" alt="Worca Blog cards showing truncated text" loading="lazy" />
-        <figcaption>Text truncation</figcaption>
-      </figure>
-      <div class="case-spacer" aria-hidden="true"></div>
-      <figure class="detail-figure">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/images/worca-blog-load-poster.webp" />
-          <img src="/images/worca-blog-load.webp" width="1920" height="911" alt="Animation of loading more Worca Blog articles" loading="lazy" />
-        </picture>
-        <figcaption>Finsweet - <a href="https://finsweet.com/attributes/cms-load">CMS Load More</a></figcaption>
-      </figure>
-      <h2 id="talent">For Talent</h2>
-      <figure>
-        <img src="/images/worca-talent.png" width="1916" height="4040" alt="Full Worca For Talent page" loading="lazy" />
-      </figure>
-      <div class="case-spacer" aria-hidden="true"></div>
-    </div>
-  </article>
-</SiteShell>
-
-<script src="../../scripts/project-entrance.ts"></script>
+<ProjectLayout
+  title="Worca"
+  description="Worca website design for the Referral Program, Advisor, Blog, and For Talent pages."
+  date="March 2023 – September 2024"
+  sections={sections}
+  meta={{ role: 'Web Designer', scope: 'Referral Program, Advisor, Blog, and For Talent' }}
+  cover={{ src: '/images/worca-hero.png', width: 2752, height: 1040 }}
+>
+  <h2 id="referrals">{sections.referrals}</h2>
+  <figure>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/images/worca-referral-poster.webp" />
+      <img src="/images/worca-referral-hero.webp" width="1600" height="905" alt="Animation of the Worca referral program hero" loading="lazy" />
+    </picture>
+  </figure>
+  <figure>
+    <img src="/images/worca-referral.png" width="1916" height="2196" alt="Full Worca Referral Program page" loading="lazy" />
+  </figure>
+  <h2 id="advisor">{sections.advisor}</h2>
+  <figure>
+    <img src="/images/worca-advisor.png" width="1916" height="4402" alt="Full Worca Advisor page" loading="lazy" />
+  </figure>
+  <h2 id="blog">{sections.blog}</h2>
+  <figure>
+    <img src="/images/worca-blog.png" width="1916" height="2178" alt="Full Worca Blog page" loading="lazy" />
+  </figure>
+  <figure class="detail-figure">
+    <img src="/images/worca-blog-tags.png" width="2160" height="1127" alt="Worca Blog cards with topic tags" loading="lazy" />
+    <figcaption>Finsweet - <a href="https://finsweet.com/attributes/cms-nest">CMS Nest</a> (Nest multiple Collections on a page)</figcaption>
+  </figure>
+  <div class="case-spacer" aria-hidden="true"></div>
+  <figure class="detail-figure">
+    <img src="/images/worca-blog-truncation.png" width="2160" height="1127" alt="Worca Blog cards showing truncated text" loading="lazy" />
+    <figcaption>Text truncation</figcaption>
+  </figure>
+  <div class="case-spacer" aria-hidden="true"></div>
+  <figure class="detail-figure">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/images/worca-blog-load-poster.webp" />
+      <img src="/images/worca-blog-load.webp" width="1920" height="911" alt="Animation of loading more Worca Blog articles" loading="lazy" />
+    </picture>
+    <figcaption>Finsweet - <a href="https://finsweet.com/attributes/cms-load">CMS Load More</a></figcaption>
+  </figure>
+  <h2 id="talent">{sections.talent}</h2>
+  <figure>
+    <img src="/images/worca-talent.png" width="1916" height="4040" alt="Full Worca For Talent page" loading="lazy" />
+  </figure>
+  <div class="case-spacer" aria-hidden="true"></div>
+</ProjectLayout>

@@ -1,0 +1,52 @@
+---
+import SiteShell from './SiteShell.astro';
+import '../styles/project.css';
+
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+  meta: { role: string; collaboration?: string; scope: string };
+  sections: Record<string, string>;
+  cover?: { src: string; width: number; height: number; alt?: string };
+  id?: string;
+  class?: string;
+  animate?: boolean;
+}
+
+const { title, description, date, meta, sections, cover, id, class: pageClass, animate = true } = Astro.props;
+const customContent = Astro.slots.has('custom-content');
+---
+
+<SiteShell title={`${title} | Tessa Tung`} description={description}>
+  <article id={id} class:list={['site-width', 'project-page', pageClass]} data-project-entrance={animate ? '' : undefined}>
+    <div class="project-intro">
+      <header class="project-heading">
+        <p class="project-date">{date}</p>
+        <h1>{title}</h1>
+      </header>
+      <slot name="cover">
+        {cover && <img class="project-hero" src={cover.src} width={cover.width} height={cover.height} alt={cover.alt ?? ''} fetchpriority="high" />}
+      </slot>
+    </div>
+    <div class="project-meta-bar">
+      <dl class:list={['project-meta', { 'project-meta--two-fields': !meta.collaboration }]}>
+        <div><dt>Role</dt><dd>{meta.role}</dd></div>
+        {meta.collaboration && <div><dt>Collaboration</dt><dd>{meta.collaboration}</dd></div>}
+        <div><dt>Scope</dt><dd>{meta.scope}</dd></div>
+      </dl>
+    </div>
+
+    <div class="project-body">
+      <nav class="project-contents" aria-label="On this page">
+        {Object.entries(sections).map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+      <div class:list={['project-story', customContent ? 'project-prose' : 'project-content']}>
+        {customContent ? <slot name="custom-content" /> : <slot />}
+      </div>
+    </div>
+  </article>
+</SiteShell>
+
+<script src="../scripts/project-entrance.ts"></script>
+<script src="../scripts/project-contents.ts"></script>
