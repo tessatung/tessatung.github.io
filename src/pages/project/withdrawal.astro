@@ -1,4 +1,5 @@
 ---
+import WithdrawalEvidence from '../../components/WithdrawalEvidence.astro';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import '../../styles/withdrawal.css';
 
@@ -102,7 +103,7 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
         <h3>Enable network comparison before selection</h3>
         <p class="prose">When I tried to compare fees, the network list showed no fees. The fee appeared on the withdrawal details page, and going back to change the network sent me to Wallet. Binance showed fees directly in its network selector.</p>
         <p class="prose">In the redesign, the network selector shows a fee column beside the available networks in Set Destination. That lets users compare costs before selecting a network and check that it matches the receiving wallet.</p>
-        <div class="comparison network-evidence">
+        <div class="comparison decision-evidence">
           <div class="comparison-grid">
             <div class="comparison-panel">
               <p class="eyebrow">Before</p>
@@ -135,33 +136,71 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
       <div class="decision">
         <p class="decision-label"><span>02</span> Interaction continuity</p>
         <h3>Keep address management within the flow</h3>
-        <p class="prose">During the evaluation, the empty address selector linked out to Address Book. With saved addresses, the selector had no equivalent management entry.</p>
-        <p class="prose">The design direction keeps address management accessible from the current withdrawal, with a clear way to resume the transaction.</p>
-        <figure class="comparison">
+        <p class="prose">When I opened the address selector without a saved address, Manage Addresses took me to a separate Address Book page. With saved addresses, the selector offered no equivalent entry.</p>
+        <p class="prose">The redesign puts Add New Address in the destination selector whether the list is empty or already has saved addresses. It opens a form over the withdrawal page, so people can add an address without navigating away.</p>
+        <div class="comparison decision-evidence">
           <div class="comparison-grid">
-            <div class="comparison-panel">
-              <p class="eyebrow">Previous flow</p>
-              <ul class="flow-list"><li>No saved address → Address Book</li><li>Saved addresses → No management entry</li></ul>
-            </div>
-            <div class="comparison-panel">
-              <p class="eyebrow">Design intent</p>
-              <ol class="flow-list grouped"><li>Open address management</li><li>Manage addresses in context</li><li>Resume withdrawal</li></ol>
-            </div>
+            <WithdrawalEvidence label="Before" screenshots={[
+              {
+                file: 'previous-address-empty', width: 320, height: 286,
+                alt: 'Empty Select Address dialog with a Manage Addresses button',
+                caption: 'Manage Addresses was available when there were no saved addresses.',
+              },
+              {
+                file: 'previous-address-book', width: 716, height: 242,
+                alt: 'Separate Address Book page with a Back to Security link and an Add Address button',
+                caption: 'The button opened Address Book in the same tab.',
+              },
+            ]} />
+            <WithdrawalEvidence label="Redesign" screenshots={[
+              {
+                file: 'redesigned-address-empty', width: 455, height: 136,
+                alt: 'Empty destination selector with the Add New Address action',
+                caption: 'Add New Address is available in the empty state.',
+              },
+              {
+                file: 'redesigned-address-saved', width: 455, height: 148,
+                alt: 'Destination selector with two redacted saved addresses and the Add New Address action',
+                caption: 'The same action stays visible when saved addresses are listed.',
+              },
+              {
+                file: 'redesigned-address-form', width: 560, height: 467,
+                alt: 'Add a new address dialog with network, destination address and address name fields',
+                caption: 'The form opens over the current withdrawal.',
+              },
+            ]} />
           </div>
-          <figcaption class="caption">Conceptual comparison of address management states.</figcaption>
-        </figure>
+        </div>
       </div>
 
       <div class="decision">
         <p class="decision-label"><span>03</span> Error prevention</p>
         <h3>Support review before submission</h3>
-        <p class="prose">The benchmark highlighted two ways to support accuracy: show network requirements when users are making a choice and give them a final opportunity to check the transaction details.</p>
-        <p class="prose">The design direction preserves an opportunity to review a withdrawal before submitting it, when a mistake can be difficult or impossible to reverse.</p>
-        <ol class="review-grid">
-          <li><strong>Before selection</strong><span>Relevant decision information</span></li>
-          <li><strong>During input</strong><span>Contextual network guidance</span></li>
-          <li><strong>Before submission</strong><span>Review of critical details</span></li>
-        </ol>
+        <p class="prose">The redesign makes network compatibility guidance available in Withdrawal Details. The confirmation screen repeats the warning for the selected network, where people can check it against the destination address before sending funds.</p>
+        <p class="prose">The review also shows the amount being withdrawn, the network fee, and what the recipient will receive. A separate security screen handles email and two-factor authentication.</p>
+        <div class="comparison decision-evidence">
+          <div class="comparison-grid">
+            <WithdrawalEvidence label="Network guidance" screenshots={[
+              {
+                file: 'redesigned-withdrawal-guidance', width: 560, height: 443,
+                alt: 'Withdrawal Details dialog with a redacted token contract address and notes on network compatibility, irreversible transfers and fees',
+                caption: 'Withdrawal Details explains what to check before confirming.',
+              },
+            ]} />
+            <WithdrawalEvidence label="Transaction review and authentication" screenshots={[
+              {
+                file: 'redesigned-withdrawal-confirmation', width: 560, height: 544,
+                alt: 'Confirmation dialog showing the amount after fees, redacted addresses, selected network and a warning about permanent loss',
+                caption: 'Confirmation brings the amount, fee, destination and network together.',
+              },
+              {
+                file: 'redesigned-security-authentication', width: 560, height: 473,
+                alt: 'Security Authentication dialog with email verification and two-factor authentication fields redacted',
+                caption: 'A separate dialog handles security checks.',
+              },
+            ]} />
+          </div>
+        </div>
       </div>
     </section>
 
