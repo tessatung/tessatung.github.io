@@ -10,9 +10,9 @@ pnpm dev
 The dev server prints the local preview URL. Use `pnpm build` to generate the static website in `dist/`.
 
 - `src/pages/index.astro` controls the home page and its project cards.
-- `src/pages/project/automating-design-to-engineering-handoff.astro` controls the Handoff case study.
-- `src/pages/project/worca.astro` controls the Worca gallery.
-- `src/layouts/SiteShell.astro` contains the shared site header and footer.
+- `src/pages/project/` contains the four independent Astro pages for Handoff, Crypto Earn, InvestNFT, and Worca.
+- `src/layouts/SiteShell.astro` contains the shared site navigation and document shell.
+- `src/styles/project.css` contains the original project typography, spacing, and image sizing.
 - `public/images/` contains copies of the public images from the original portfolio.
 
-Each case owns its markup and styles. Crypto Earn and InvestNFT link to their existing Webflow case pages until migrated.
+Edit a project's Astro file to change its content or structure. All four projects are linked locally from the homepage.

@@ -1,0 +1,218 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import '../../styles/withdrawal.css';
+
+const contents = [
+  ['overview', 'Overview'],
+  ['discovery', 'Discovery'],
+  ['problems', 'Problem framing'],
+  ['flow', 'Flow redesign'],
+  ['decisions', 'Design decisions'],
+  ['outcome', 'Outcome'],
+  ['reflection', 'Reflection'],
+];
+
+const cryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'];
+const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdrawal Amount'];
+---
+
+<SiteShell title="Fiat and Crypto Withdrawal Redesign | Tessa Tung" description="A BTSE product design case study on consolidating fiat and crypto withdrawals into a single-page flow.">
+  <article class="withdrawal" id="withdrawal-top">
+    <header class="withdrawal-intro">
+      <p class="eyebrow">January 2026 · Fintech / Web3</p>
+      <h1>Fiat and Crypto Withdrawal Redesign</h1>
+      <p class="lead">Making a complex financial transaction easier to navigate, understand, and review.</p>
+    </header>
+
+    <figure class="withdrawal-hero">
+      <figcaption>
+        <p class="eyebrow">BTSE · Withdrawal</p>
+        <p class="hero-heading">Clarity at every step.</p>
+        <p>A more continuous withdrawal experience, with key information available when it matters.</p>
+        <p class="caption">Conceptual illustration of the crypto flow</p>
+      </figcaption>
+      <div class="flow-preview">
+        <div class="preview-header"><strong>Withdraw</strong><span>Crypto</span></div>
+        <ol>
+          {cryptoSteps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </figure>
+
+    <dl class="withdrawal-meta">
+      <div><dt>Role</dt><dd>Product Designer</dd></div>
+      <div><dt>Collaboration</dt><dd>Independent evaluations with another designer</dd></div>
+      <div><dt>Scope</dt><dd>Fiat and crypto withdrawals</dd></div>
+    </dl>
+
+    <div class="withdrawal-layout">
+      <nav class="withdrawal-contents" aria-label="On this page">
+        <p class="eyebrow" aria-hidden="true">On this page</p>
+        {contents.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+      </nav>
+
+      <div class="withdrawal-story">
+        <section id="overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Overview</h2>
+          <p class="prose">The goal was to improve BTSE’s fiat and crypto withdrawal experience by making key information easier to find and reducing backtracking across the transaction.</p>
+        </section>
+
+        <section id="discovery" aria-labelledby="discovery-heading">
+          <h2 id="discovery-heading">Discovery</h2>
+          <p class="prose">Another designer and I independently evaluated BTSE’s existing withdrawal experience and benchmarked Binance and OKX. We then compared our findings to identify where the flow created avoidable work.</p>
+          <div class="evaluation-grid">
+            <div><h3>Independent evaluation</h3><p>Each designer walked through BTSE’s withdrawal flow and recorded their observations.</p></div>
+            <div><h3>Competitive analysis</h3><p>We reviewed how Binance and OKX presented choices and supported transaction review.</p></div>
+          </div>
+          <p class="synthesis">Both evaluations pointed toward a single-page withdrawal flow.</p>
+          <p class="caption">Methods: expert evaluation and competitive analysis.</p>
+        </section>
+
+        <section id="problems" aria-labelledby="problems-heading">
+          <h2 id="problems-heading">Problem framing</h2>
+          <ol class="problem-list">
+            <li><div><h3>Fees appear after network selection</h3><p>Comparing fees requires going back to an earlier decision and repeating steps.</p></div></li>
+            <li><div><h3>Address management can interrupt a withdrawal</h3><p>The management link can take users out of the flow, and its availability changes depending on whether they have saved addresses.</p></div></li>
+            <li><div><h3>Guidance is easy to miss</h3><p>Network requirements are easy to overlook, and the existing flow offers limited opportunities to review transaction details.</p></div></li>
+          </ol>
+        </section>
+
+        <section id="flow" aria-labelledby="flow-heading">
+          <h2 id="flow-heading">Redesigning the withdrawal flow</h2>
+          <p class="prose">We decided to bring the withdrawal steps together on one page so users could revisit a decision without losing the context of the transaction.</p>
+          <figure class="comparison">
+            <div class="comparison-grid">
+              <div class="comparison-panel">
+                <p class="eyebrow">Before</p>
+                <h3>Multi-page crypto flow</h3>
+                <ol class="flow-list">
+                  <li>Select currency</li>
+                  <li>Select network</li>
+                  <li>Enter withdrawal details</li>
+                </ol>
+                <p class="caption">In my evaluation, going back to change the network returned me to Wallet.</p>
+              </div>
+              <div class="comparison-panel">
+                <p class="eyebrow">After</p>
+                <h3>Single-page flows</h3>
+                <h4>Crypto</h4>
+                <ol class="flow-list grouped">{cryptoSteps.map((step) => <li>{step}</li>)}</ol>
+                <h4>Fiat</h4>
+                <ol class="flow-list grouped">{fiatSteps.map((step) => <li>{step}</li>)}</ol>
+              </div>
+            </div>
+            <figcaption class="caption">Simplified comparison of the previous crypto journey and the redesigned entry screens.</figcaption>
+          </figure>
+        </section>
+
+        <section id="decisions" aria-labelledby="decisions-heading">
+          <h2 id="decisions-heading">Key design decisions</h2>
+          <div class="decision">
+            <p class="eyebrow">01 / Decision support</p>
+            <h3>Enable network comparison before selection</h3>
+            <p class="prose">When I tried to compare fees, the network list showed no fees. The fee appeared on the withdrawal details page, and going back to change the network sent me to Wallet. Binance showed fees directly in its network selector.</p>
+            <p class="prose">In the redesign, the network selector shows a fee column beside the available networks in Set Destination. That lets users compare costs before selecting a network and check that it matches the receiving wallet.</p>
+            <div class="comparison network-evidence">
+              <div class="comparison-grid">
+                <div class="comparison-panel">
+                  <p class="eyebrow">Before</p>
+                  <figure>
+                    <a href="/images/withdrawal/previous-network-selection.png" target="_blank" rel="noopener" aria-label="Open the previous network selector crop in a new tab">
+                      <img src="/images/withdrawal/previous-network-selection.png" width="310" height="142" loading="lazy" alt="Previous BTSE USDT withdrawal screen showing network options without fees" />
+                    </a>
+                    <figcaption class="caption">Network options show no fee at selection.</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="/images/withdrawal/previous-fee-detail.png" target="_blank" rel="noopener" aria-label="Open the previous fee detail crop in a new tab">
+                      <img src="/images/withdrawal/previous-fee-detail.png" width="310" height="27" loading="lazy" alt="Fee row on the subsequent withdrawal details page" />
+                    </a>
+                    <figcaption class="caption">The fee appears on the following page.</figcaption>
+                  </figure>
+                </div>
+                <div class="comparison-panel">
+                  <p class="eyebrow">Redesign</p>
+                  <figure>
+                    <a href="/images/withdrawal/redesigned-network-selector.png" target="_blank" rel="noopener" aria-label="Open the redesigned network selector crop in a new tab">
+                      <img src="/images/withdrawal/redesigned-network-selector.png" width="356" height="288" loading="lazy" alt="Expanded network selector in the redesign with Network and Network fee columns" />
+                    </a>
+                    <figcaption class="caption">Fees appear beside each network before selection.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="decision">
+            <p class="eyebrow">02 / Interaction continuity</p>
+            <h3>Keep address management within the flow</h3>
+            <p class="prose">During the evaluation, the empty address selector linked out to Address Book. With saved addresses, the selector had no equivalent management entry.</p>
+            <p class="prose">The design direction keeps address management accessible from the current withdrawal, with a clear way to resume the transaction.</p>
+            <figure class="comparison">
+              <div class="comparison-grid">
+                <div class="comparison-panel">
+                  <p class="eyebrow">Previous flow</p>
+                  <ul class="flow-list"><li>No saved address → Address Book</li><li>Saved addresses → No management entry</li></ul>
+                </div>
+                <div class="comparison-panel">
+                  <p class="eyebrow">Design intent</p>
+                  <ol class="flow-list grouped"><li>Open address management</li><li>Manage addresses in context</li><li>Resume withdrawal</li></ol>
+                </div>
+              </div>
+              <figcaption class="caption">Conceptual comparison of address management states.</figcaption>
+            </figure>
+          </div>
+
+          <div class="decision">
+            <p class="eyebrow">03 / Error prevention</p>
+            <h3>Support review before submission</h3>
+            <p class="prose">The benchmark highlighted two ways to support accuracy: show network requirements when users are making a choice and give them a final opportunity to check the transaction details.</p>
+            <p class="prose">The design direction preserves an opportunity to review a withdrawal before submitting it, when a mistake can be difficult or impossible to reverse.</p>
+            <ol class="review-grid">
+              <li><strong>Before selection</strong><span>Relevant decision information</span></li>
+              <li><strong>During input</strong><span>Contextual network guidance</span></li>
+              <li><strong>Before submission</strong><span>Review of critical details</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="outcome" aria-labelledby="outcome-heading">
+          <h2 id="outcome-heading">Outcome &amp; next steps</h2>
+          <p class="prose">The January 2026 draft records proposal approval with minor copy adjustments and handoff preparation in progress.</p>
+          <p class="prose">An end-to-end walkthrough was planned. Completion rate, step drop-off, and backtracking are proposed post-launch measures.</p>
+        </section>
+
+        <section id="reflection" aria-labelledby="reflection-heading">
+          <h2 id="reflection-heading">Reflection</h2>
+          <p class="prose">In a high-stakes flow, removing repeat navigation makes room for deliberate review. Fees and network requirements belong where users are making decisions. A final review serves a different purpose: checking the details of a transaction before committing to it.</p>
+        </section>
+
+        <a class="withdrawal-top-link" href="#withdrawal-top">Back to top ↑</a>
+      </div>
+    </div>
+  </article>
+</SiteShell>
+
+<script>
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.withdrawal-story section[id]'));
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.withdrawal-contents a'));
+  function updateContents() {
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? sections.find((section) => {
+          const top = section.getBoundingClientRect().top;
+          return window.location.hash === '#' + section.id && top >= 0 && top < window.innerHeight;
+        }) ?? sections.at(-1)
+      : sections.findLast((section) => section.getBoundingClientRect().top <= 140);
+    for (const link of links) {
+      if (current && link.hash === '#' + current.id) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+  window.addEventListener('scroll', updateContents, { passive: true });
+  window.addEventListener('resize', updateContents);
+  window.addEventListener('hashchange', updateContents);
+  updateContents();
+</script>

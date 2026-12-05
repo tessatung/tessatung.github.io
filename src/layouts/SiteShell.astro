@@ -4,9 +4,11 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  home?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, home = false } = Astro.props;
+const linkedin = 'https://www.linkedin.com/in/tessatung-cc/';
 ---
 <!doctype html>
 <html lang="en">
@@ -19,18 +21,18 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header class:list={['site-header', { 'home-header': home }]}>
       <nav class="site-width site-nav" aria-label="Main">
         <a class="wordmark" href="/">Tessa Tung</a>
-        <a href="https://www.linkedin.com/in/tessatung-cc/">LinkedIn</a>
+        <a class="desktop-link" href={linkedin}>Linkedin</a>
+        <details class="mobile-menu">
+          <summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+          <a href={linkedin}>LinkedIn</a>
+        </details>
       </nav>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="site-width site-footer">
-      <a class="wordmark" href="/">Tessa Tung</a>
-      <a href="https://www.linkedin.com/in/tessatung-cc/">LinkedIn</a>
-    </footer>
   </body>
 </html>

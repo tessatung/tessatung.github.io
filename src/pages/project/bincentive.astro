@@ -1,0 +1,80 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+import '../../styles/project.css';
+---
+
+<SiteShell title="Crypto Earn | Tessa Tung" description="A redesign of the crypto wallet and earn experience for clearer asset performance and returns.">
+  <article class="site-width project-page">
+    <div class="project-intro">
+      <header class="project-heading">
+        <p class="project-date">February 2023 – April 2023</p>
+        <h1>Crypto Earn</h1>
+      </header>
+      <img class="project-hero" src="/images/earn-hero.png" width="2752" height="1040" alt="" fetchpriority="high" />
+    </div>
+    <div class="project-content">
+      <h2>Overview</h2>
+      <p>A design improvement project focused on optimizing the crypto wallet and earn experience, improving clarity of asset performance and interest calculation, and increasing user confidence in investment decisions.</p>
+      <h2>Problem</h2>
+      <figure>
+        <img src="/images/earn-problem.png" width="1916" height="308" alt="Overview of the problems with asset performance and interest information" loading="lazy" />
+      </figure>
+      <p>Users lacked clarity in asset performance and interest calculation, making it difficult to evaluate and allocate funds effectively. This lack of clarity made it difficult for users to evaluate returns and directly impacted their confidence in allocating assets.</p>
+      <h2>Approach</h2>
+      <p>In crypto asset platforms, unclear returns directly impact user trust and allocation decisions. Improving clarity is critical for both user confidence and platform engagement.</p>
+      <p>To address these issues, I focused on:</p>
+      <ul>
+        <li><strong>Improving asset and reward visibility</strong></li>
+        <li><strong>Clarifying interest calculation logic</strong></li>
+        <li><strong>Restructuring information hierarchy for better comparison</strong></li>
+      </ul>
+      <h2>Key Improvements</h2>
+      <figure>
+        <img src="/images/earn-reward-visibility.png" width="2880" height="1730" alt="Yield card, currency breakdown, and Earn product details" loading="lazy" />
+      </figure>
+      <h3>Improving asset and reward visibility</h3>
+      <p>Made users’ earnings directly visible on the Earn screen, improving clarity of returns and supporting better allocation decisions.</p>
+      <ul>
+        <li><strong>Yield Card:</strong> Displays total accumulated interest with USD conversion, improving readability and enabling quick evaluation of returns.</li>
+        <li><strong>Currency Breakdown:</strong> Reveals interest per asset, helping users understand performance across different holdings (e.g., BTC, ETH).</li>
+        <li><strong>Product Details:</strong> Surfaces key financial metrics—including interest, accumulated yield, and invested amount—to provide clearer visibility into both returns and capital allocation.</li>
+      </ul>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <figure>
+        <img src="/images/earn-accumulated-yield.png" width="2880" height="1730" alt="Comparison of accumulated yield information" loading="lazy" />
+      </figure>
+      <h3>Clarifying interest calculation logic</h3>
+      <p>Improved transparency of accumulated returns, allowing users to better understand overall performance at a glance.</p>
+      <ul>
+        <li><strong>Accumulated Yield:</strong> Worked with backend engineers to validate historical user data and ensure accumulated yield was accurately represented, improving trust in displayed returns.</li>
+      </ul>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <figure>
+        <img src="/images/earn-asset-hierarchy.png" width="2880" height="1730" alt="Redesigned asset hierarchy showing total balance and invested amount" loading="lazy" />
+      </figure>
+      <h3>Restructuring information hierarchy for better comparison</h3>
+      <p>Restructured the interface around asset consolidation, enabling users to understand their full financial position at a glance.</p>
+      <ul>
+        <li><strong>Total Balance:</strong> Introduced a unified total balance to reflect assets across products, reinforcing the wallet as a central source of truth for user holdings.</li>
+        <li><strong>Invested Amount:</strong> Added invested amount visibility to clarify how much of the total balance is actively allocated to Earn products.</li>
+      </ul>
+      <h2>Outcome</h2>
+      <figure>
+        <img src="/images/earn-outcome.png" width="2880" height="1602" alt="Redesigned Crypto Earn screens" loading="lazy" />
+      </figure>
+      <h3>User Impact</h3>
+      <p>Improved clarity of asset performance and returns, helping users better understand their earnings and make more informed allocation decisions. Users described the experience as <strong>“cleaner and easier to understand,”</strong> reflecting improved transparency in financial information.</p>
+      <h3>Data Insights</h3>
+      <p>According to Google Analytics, screen views grew from <strong>0.4% → 3.9%</strong> of total engagement (≈855% increase), while average time on page increased from <strong>7m → 34m</strong> (≈390% growth).</p>
+      <p>The increase in time spent was largely driven by business team presentations and client walkthroughs, indicating that the redesigned experience better supported communication of portfolio performance and engagement with asset data.</p>
+      <h3>Business Impact</h3>
+      <p>The redesign improved clarity of financial information and enabled the business team to better communicate portfolio performance to clients — strengthening trust and encouraging further investment.</p>
+      <h2>Reflection</h2>
+      <p>This project reinforced the importance of clarity in financial UX. In crypto products, small improvements in information transparency can significantly impact user trust and decision-making.</p>
+    </div>
+  </article>
+</SiteShell>
+
+<script src="../../scripts/project-entrance.ts"></script>
