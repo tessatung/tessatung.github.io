@@ -54,6 +54,18 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
     </section>
 
     <section class="projects" aria-label="Selected work">
+      <a class="project withdrawal-card" href="/project/withdrawal/">
+        <div class="project-copy">
+          <p class="project-type">Product Design</p>
+          <h2>Fiat and Crypto Withdrawal Redesign</h2>
+          <p class="project-summary">Bringing BTSE’s withdrawal decisions into a single-page flow.</p>
+        </div>
+        <div class="withdrawal-card-flow" aria-hidden="true">
+          <span>Select Crypto</span>
+          <span>Set Destination</span>
+          <span>Set Withdrawal Amount</span>
+        </div>
+      </a>
       {rows.map((row, rowIndex) => (
         <ul class="project-row" role="list">
           {row.map((project) => (
@@ -78,18 +90,6 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
           ))}
         </ul>
       ))}
-      <a class="project withdrawal-card" href="/project/withdrawal/">
-        <div class="project-copy">
-          <p class="project-type">Product Design</p>
-          <h2>Fiat and Crypto Withdrawal Redesign</h2>
-          <p class="project-summary">Bringing BTSE’s withdrawal decisions into a single-page flow.</p>
-        </div>
-        <div class="withdrawal-card-flow" aria-hidden="true">
-          <span>Select Crypto</span>
-          <span>Set Destination</span>
-          <span>Set Withdrawal Amount</span>
-        </div>
-      </a>
     </section>
   </div>
 </SiteShell>
@@ -197,8 +197,6 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
     height: auto;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: clamp(20px, 4vw, 56px);
-    background: #f3f5f9;
-    border-color: #f3f5f9;
   }
   .withdrawal-card-flow {
     display: grid;

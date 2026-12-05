@@ -1,4 +1,6 @@
 .project-page {
+  --project-media-width: 958px;
+  --project-text-width: 712px;
   color: #444;
   font: 300 17px / 1.5 'Nunito Sans', sans-serif;
 }
@@ -22,22 +24,22 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 958px;
+  max-width: var(--project-media-width);
   margin-inline: auto;
   padding-block: 40px 120px;
 }
 .project-content > :is(p, h2, h3, ul, ol, blockquote, .case-spacer) {
   width: 100%;
-  max-width: 712px;
+  max-width: var(--project-text-width);
 }
-.project-content h2,
-.project-content h3 {
+:is(.project-content, .project-prose) :is(h2, h3) {
   color: #3a3939;
   font: 600 28px / 1.2 Raleway, sans-serif;
   scroll-margin-top: 96px;
 }
 .project-content h2 { margin-block: 80px 10px; }
-.project-content h3 { margin-block: 14px 6px; font-size: 20px; }
+.project-content h3 { margin-block: 14px 6px; }
+:is(.project-content, .project-prose) h3 { font-size: 20px; }
 .project-content p { margin-bottom: 20px; }
 .project-content ul, .project-content ol {
   display: flex;
@@ -82,15 +84,15 @@
 @media (max-width: 991px) {
   .project-heading h1 { font-size: 40px; }
   .project-content { padding-block: 0 100px; }
-  .project-content h2 { font-size: 1.4rem; }
+  :is(.project-content, .project-prose) h2 { font-size: 1.4rem; }
   .project-content h3, .project-content ol { width: 90%; }
 }
 
 @media (max-width: 767px) {
   .project-page { font-size: 14px; padding-bottom: 40px; }
   .project-content { padding-top: 40px; }
-  .project-content h2 { font-size: 1.2rem; }
-  .project-content h3 { font-size: 1rem; }
+  :is(.project-content, .project-prose) h2 { font-size: 1.2rem; }
+  :is(.project-content, .project-prose) h3 { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
