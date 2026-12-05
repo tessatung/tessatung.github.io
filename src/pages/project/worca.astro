@@ -1,0 +1,127 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+---
+
+<SiteShell title="Worca | Tessa Tung" description="Web design for Worca, including the Referral Program, Advisor, Blog, and For Talent experiences.">
+  <article class="site-width gallery">
+    <a class="back-link" href="/">All work</a>
+    <header class="gallery-heading">
+      <div>
+        <p class="case-meta">Web Design · March 2023 – September 2024</p>
+        <h1 class="case-title">Worca</h1>
+      </div>
+      <p class="case-lede">Marketing and growth experiences across Worca’s referral, advisor, blog, and talent pages.</p>
+    </header>
+
+    <figure class="lead-image">
+      <img src="/images/worca-hero.png" width="2752" height="1040" alt="Worca website design across desktop and mobile screens" fetchpriority="high" />
+    </figure>
+
+    <nav class="gallery-nav" aria-label="Worca project sections">
+      <a href="#referrals">Referral Program</a>
+      <a href="#advisor">Advisor</a>
+      <a href="#blog">Blog</a>
+      <a href="#talent">For Talent</a>
+    </nav>
+
+    <section class="referral" id="referrals" aria-labelledby="referral-title">
+      <h2 id="referral-title">Referral Program</h2>
+      <img class="gallery-frame" src="/images/worca-referral-poster.webp" width="1600" height="905" alt="Worca referral program hero design" loading="lazy" />
+      <details class="motion">
+        <summary>View referral animation</summary>
+        <img class="gallery-frame" src="/images/worca-referral-hero.webp" width="1600" height="905" alt="Animated walkthrough of the referral hero design" loading="lazy" />
+      </details>
+      <a class="poster portrait gallery-frame" href="/images/worca-referral.png" aria-label="Open the full Referral Program page design">
+        <img src="/images/worca-referral.png" alt="Full layout of the Worca referral program page" width="1916" height="2196" loading="lazy" />
+      </a>
+    </section>
+
+    <section class="feature" id="advisor" aria-labelledby="advisor-title">
+      <h2 id="advisor-title">Advisor</h2>
+      <a class="poster gallery-frame" href="/images/worca-advisor.png" aria-label="Open the full Advisor page design">
+        <img src="/images/worca-advisor.png" alt="Full layout of the Worca Advisor page" width="1916" height="4402" loading="lazy" />
+      </a>
+    </section>
+
+    <section class="blog" id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title">Blog</h2>
+      <div class="blog-grid">
+        <a class="poster gallery-frame" href="/images/worca-blog.png" aria-label="Open the full Blog page design">
+          <img src="/images/worca-blog.png" alt="Complete Worca blog layout and article listings" width="1916" height="2178" loading="lazy" />
+        </a>
+        <div class="blog-details">
+          <figure>
+            <img class="gallery-frame" src="/images/worca-blog-tags.png" alt="Blog cards showing topic tags" width="2160" height="1127" loading="lazy" />
+            <figcaption>Topic tags using <a href="https://finsweet.com/attributes/cms-nest">CMS Nest</a>.</figcaption>
+          </figure>
+          <figure>
+            <img class="gallery-frame" src="/images/worca-blog-truncation.png" alt="Blog listing detail showing how text is shortened within a card" width="2160" height="1127" loading="lazy" />
+            <figcaption>Text truncation for article cards.</figcaption>
+          </figure>
+          <figure>
+            <img class="gallery-frame" src="/images/worca-blog-load-poster.webp" alt="Worca blog listing showing how readers can load more articles" width="1920" height="911" loading="lazy" />
+            <figcaption>Article pagination using <a href="https://finsweet.com/attributes/cms-load">CMS Load More</a>.</figcaption>
+            <details class="motion">
+              <summary>View pagination animation</summary>
+              <img class="gallery-frame" src="/images/worca-blog-load.webp" width="1920" height="911" alt="Animated walkthrough of loading more articles" loading="lazy" />
+            </details>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature talent" id="talent" aria-labelledby="talent-title">
+      <h2 id="talent-title">For Talent</h2>
+      <a class="poster gallery-frame" href="/images/worca-talent.png" aria-label="Open the full For Talent page design">
+        <img src="/images/worca-talent.png" alt="Full layout of Worca’s For Talent page" width="1916" height="4040" loading="lazy" />
+      </a>
+    </section>
+    <a class="back-link" href="/">Back to selected work</a>
+  </article>
+</SiteShell>
+
+<style>
+  .gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem 4rem;
+    padding-block: clamp(1rem, 4vw, 3rem) clamp(1.8rem, 4vw, 3.5rem);
+  }
+  .gallery-heading .case-title { margin-top: .7rem; font-size: clamp(4.2rem, 11.5vw, 11rem); }
+  .gallery-heading .case-lede { flex-basis: 26rem; margin-bottom: .25rem; }
+  .lead-image { overflow: hidden; border-radius: .9rem; background: #edf3e8; }
+  .lead-image img { width: 100%; }
+  .gallery-nav { display: flex; flex-wrap: wrap; gap: .5rem .75rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .gallery-nav a { padding: .55rem .85rem; border: 1px solid var(--rule); border-radius: 2rem; font-size: .9rem; text-decoration: none; }
+  .gallery-nav a:hover { background: #edf3e8; }
+  .gallery section { margin-top: clamp(3rem, 7vw, 7rem); scroll-margin-top: 1.25rem; }
+  .gallery h2 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.065em; line-height: 1.05; margin-bottom: 1.2rem; }
+  .gallery-frame { overflow: hidden; border: 1px solid var(--rule); border-radius: .7rem; }
+  .gallery-frame img, img.gallery-frame { width: 100%; }
+  .motion { margin-block-start: .7rem; }
+  .motion summary { width: fit-content; cursor: pointer; font-size: .9rem; }
+  .motion summary:focus-visible { outline: 2px solid #5143ad; outline-offset: 4px; }
+  .motion img { margin-block-start: .7rem; }
+  .poster { display: block; }
+  .portrait { width: min(100%, 49rem); margin: clamp(1rem, 3vw, 2.5rem) auto 0; }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(10rem, .6fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: clamp(1rem, 4vw, 3.5rem);
+    padding: clamp(1.25rem, 5vw, 4rem);
+    background: #f2f5ed;
+    border-radius: .9rem;
+  }
+  .talent { background: #f5f5f0; }
+  .feature h2 { position: sticky; top: 2rem; }
+  .blog-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  .blog-details { display: grid; gap: clamp(1rem, 2.2vw, 1.8rem); }
+  .blog-details figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+  @media (max-width: 44rem) {
+    .gallery-heading { display: grid; }
+    .feature, .blog-grid { grid-template-columns: 1fr; }
+    .feature h2 { position: static; margin-bottom: 0; }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import SiteShell from '../layouts/SiteShell.astro';
+
+const original = 'https://tessatung-cc.webflow.io/project';
+const projects = [
+  {
+    title: 'Design-to-Engineering Handoff',
+    type: 'Design System',
+    summary: 'Scaling design-to-engineering workflows through an automated Figma asset pipeline.',
+    href: '/project/automating-design-to-engineering-handoff/',
+    image: 'card-handoff.png',
+    dimensions: [680, 640],
+    color: 'lilac',
+  },
+  {
+    title: 'Crypto Earn',
+    type: 'Feature Improvement',
+    summary: 'Improving wallet and earn experiences through clearer asset visibility and reward structures.',
+    href: original + '/bincentive',
+    image: 'card-earn.png',
+    dimensions: [680, 640],
+    color: 'stone',
+  },
+  {
+    title: 'InvestNFT',
+    type: 'Web Design',
+    summary: 'Designing NFT minting, staking, and redemption flows for on-chain asset participation.',
+    href: original + '/investnft',
+    image: 'card-investnft.png',
+    dimensions: [640, 640],
+    color: 'blue',
+  },
+  {
+    title: 'Worca',
+    type: 'Web Design',
+    summary: 'Designing marketing and growth experiences for a web platform.',
+    href: '/project/worca/',
+    image: 'card-worca.png',
+    dimensions: [640, 640],
+    color: 'green',
+  },
+];
+---
+
+<SiteShell title="Tessa Tung — Product Designer" description="Tessa Tung is a product designer with seven years of experience designing mobile and web interfaces.">
+  <div class="site-width">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Hello, I’m Tessa.<br />I’m a <mark>Product Designer.</mark></h1>
+      <p>I have 7 years of experience focusing on mobile and web interfaces.</p>
+    </section>
+
+    <section aria-labelledby="work-title">
+      <h2 id="work-title" class="work-title">Selected work</h2>
+      <ul class="projects">
+        {projects.map((project, index) => (
+          <li>
+            <a class:list={['project', project.color]} href={project.href}>
+              <div class="project-copy">
+                <p class="project-type">{project.type}</p>
+                <h3>{project.title}</h3>
+                <p class="project-summary">{project.summary}</p>
+              </div>
+              <img
+                src={'/images/' + project.image}
+                alt=""
+                width={project.dimensions[0]}
+                height={project.dimensions[1]}
+                loading={index > 1 ? 'lazy' : 'eager'}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteShell>
+
+<style>
+  .intro { padding-block: clamp(3rem, 5.6vw, 5.15rem) clamp(2.65rem, 4.4vw, 4.2rem); }
+  .intro h1 {
+    font-size: clamp(2.4rem, 5.8vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -.075em;
+    font-weight: 720;
+    text-wrap: wrap;
+  }
+  mark {
+    color: inherit;
+    background: linear-gradient(transparent 77%, var(--yellow) 77%, var(--yellow) 94%, transparent 94%);
+  }
+  .intro p { max-width: 38rem; margin-top: 1.35rem; color: var(--muted); font-size: clamp(1.06rem, 2.2vw, 1.4rem); line-height: 1.5; }
+  .work-title {
+    padding-block-end: .9rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 670;
+    letter-spacing: -.015em;
+  }
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .project {
+    position: relative;
+    height: 100%;
+    min-height: clamp(16.75rem, 25vw, 22rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .97fr);
+    align-items: center;
+    border-radius: .85rem;
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+    overflow: hidden;
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .lilac { background: #f3f0fa; }
+  .stone { background: #f5f3ee; }
+  .blue { background: #edf4fa; }
+  .green { background: #eef4ee; }
+  .project-copy { position: relative; z-index: 1; }
+  .project-type { display: inline-block; border: 1px solid rgba(32, 33, 31, .17); border-radius: 2rem; padding: .33rem .7rem; font-size: .875rem; }
+  .project h3 { margin-block: 1rem .65rem; font-size: clamp(1.28rem, 2.6vw, 2.3rem); line-height: 1.07; letter-spacing: -.055em; }
+  .project-summary { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+  .project img { width: 113%; max-width: none; transition: transform .25s ease; }
+  .project:hover img { transform: scale(1.035); }
+  .project:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+  @media (max-width: 52rem) {
+    .projects { grid-template-columns: 1fr; }
+    .project img { width: 100%; }
+  }
+  @media (max-width: 32rem) {
+    .project { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); min-height: 14.5rem; }
+    .project img { width: 137%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project img { transition: none; }
+  }
+</style>

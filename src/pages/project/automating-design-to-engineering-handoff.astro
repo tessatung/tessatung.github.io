@@ -1,0 +1,125 @@
+---
+import SiteShell from '../../layouts/SiteShell.astro';
+---
+
+<SiteShell title="Design-to-Engineering Handoff | Tessa Tung" description="How Tessa Tung redesigned asset delivery for white-label app projects, cutting engineering download time from 4–6 hours to around 20 minutes.">
+  <article class="site-width handoff">
+    <a class="back-link" href="/">All work</a>
+    <header class="handoff-heading">
+      <p class="case-meta">Design System · April 2025</p>
+      <h1 class="case-title">Design-to-Engineering Handoff</h1>
+      <p class="case-lede">A recurring delivery bottleneck became a reusable asset pipeline for white-label app development.</p>
+    </header>
+
+    <figure class="handoff-hero">
+      <img src="/images/handoff-hero.png" width="2720" height="1160" alt="" fetchpriority="high" />
+    </figure>
+
+    <dl class="results" aria-label="Project outcomes">
+      <div>
+        <dt>Engineering asset download time</dt>
+        <dd>4–6 hr <span aria-label="to">→</span> ~20 min</dd>
+      </div>
+      <div>
+        <dt>Design time saved per project</dt>
+        <dd>At least 3 hr</dd>
+      </div>
+    </dl>
+
+    <section class="story" aria-labelledby="problem">
+      <div>
+        <h2 id="problem">The delivery bottleneck</h2>
+        <p>As white-label projects increased, preparing and delivering assets through Zeplin meant repeatedly renaming pages, organizing files, and checking for missing assets. Engineers downloaded assets page by page. Frequent requirement changes made the process even harder to keep in sync.</p>
+      </div>
+      <figure>
+        <img src="/images/handoff-previous.png" width="1916" height="652" alt="Diagram of the original asset delivery workflow between design and development" loading="lazy" />
+        <figcaption>The original workflow between design and engineering.</figcaption>
+      </figure>
+    </section>
+
+    <section class="story" aria-labelledby="workflow">
+      <div>
+        <h2 id="workflow">One URL for every project asset</h2>
+        <p>I started with a walkthrough of Figma Dev Mode and plugins with the app engineers. They found Zeplin familiar for inspecting screens, checking colors and spacing, and downloading images. The conversation helped narrow the changes to asset delivery.</p>
+        <p>An engineer proposed a Python script that could pull all assets from one URL. I worked with the app team to audit recent projects, identify which images and icons changed across brands, and align on file organization and naming.</p>
+      </div>
+      <div class="comparison">
+        <div>
+          <h3>Before</h3>
+          <ol>
+            <li>Rename pages and prepare Figma files.</li>
+            <li>Upload and reorganize assets in Zeplin.</li>
+            <li>Download and verify assets page by page.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>After</h3>
+          <ol>
+            <li>Place brand assets in the Figma template.</li>
+            <li>Apply the naming rules for iOS and Android.</li>
+            <li>Sync project assets from a single URL.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="template">
+      <div>
+        <h2 id="template">How the template works</h2>
+        <p>I designed a dedicated Figma template for images and icons. UI references show where each logo appears, while the export-ready assets sit in their own area. That gives designers a place to verify their changes and engineers a clear set of files to sync.</p>
+      </div>
+      <figure>
+        <img src="/images/handoff-template.png" width="1916" height="992" alt="Figma template showing export-ready brand images alongside references to the screens that use them" loading="lazy" />
+        <figcaption>Brand images and their corresponding UI references.</figcaption>
+      </figure>
+      <div>
+        <h3>One naming system across iOS and Android</h3>
+        <p>Icons share a naming logic for attributes like type, style, color, and two-tone variants. iOS names include the icon size. Android uses SVGs and leaves size out of the name.</p>
+      </div>
+      <figure>
+        <img src="/images/handoff-icons.png" width="1916" height="486" alt="Figma asset template showing how icons are named and grouped" loading="lazy" />
+        <figcaption>Platform-specific icon sets organized around the same naming logic.</figcaption>
+      </figure>
+    </section>
+
+    <section class="story closing" aria-labelledby="outcome">
+      <div>
+        <h2 id="outcome">A workflow the team could reuse</h2>
+        <p>The template clarified who owned each asset and reduced duplicate or missing files. The faster handoff helped the team deliver standardized apps within a single day. When engineering moved existing apps to a new white-label architecture, the template also reduced maintenance work during the migration.</p>
+      </div>
+    </section>
+    <a class="back-link" href="/">Back to selected work</a>
+  </article>
+</SiteShell>
+
+<style>
+  .handoff-heading { padding-block: clamp(1rem, 4vw, 3rem) clamp(1.8rem, 4vw, 3.5rem); }
+  .handoff-heading .case-title { max-width: 12ch; margin-block: .85rem 1.25rem;  }
+  .handoff-hero { border-radius: .9rem; background: #f1eff9; overflow: hidden; }
+  .handoff-hero img { width: 100%; }
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--rule); margin: clamp(2rem, 5vw, 4rem) 0 0; }
+  .results div { display: flex; flex-direction: column-reverse; gap: .55rem; padding: clamp(1rem, 3vw, 2.4rem); }
+  .results div:first-child { padding-left: 0; border-right: 1px solid var(--rule); }
+  .results dt { color: var(--muted); line-height: 1.35; }
+  .results dd { margin: 0; font-variant-numeric: tabular-nums; font-size: clamp(1.75rem, 4.9vw, 4.2rem); font-weight: 720; line-height: 1; letter-spacing: -.07em; }
+  .results span { color: #6254a8; }
+  .story { display: grid; gap: 1.6rem; max-width: 63rem; margin: clamp(3.5rem, 8vw, 7rem) auto 0; }
+  .story > div:not(.comparison) { width: min(100%, 44rem); }
+  .story h2 { font-size: clamp(1.9rem, 4.6vw, 3.7rem); line-height: 1.04; letter-spacing: -.06em; }
+  .story h3 { font-size: clamp(1.22rem, 2.8vw, 1.85rem); letter-spacing: -.04em; }
+  .story p { margin-top: .8rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.65; }
+  .story figure img { width: 100%; border: 1px solid var(--rule); border-radius: .65rem; }
+  .story figcaption { margin-top: .65rem; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+  .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .comparison > div { padding: clamp(1.15rem, 3vw, 2rem); border-radius: .65rem; background: #f5f5f2; }
+  .comparison > div:last-child { background: #eeebf9; }
+  .comparison ol { margin: .9rem 0 0; padding-left: 1.25rem; line-height: 1.5; }
+  .comparison li + li { margin-top: .45rem; }
+  .closing { padding-top: 2rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 36rem) {
+    .results { grid-template-columns: 1fr; }
+    .results div { padding-inline: 0; }
+    .results div:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .comparison { grid-template-columns: 1fr; }
+  }
+</style>
