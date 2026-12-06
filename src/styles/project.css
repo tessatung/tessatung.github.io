@@ -1,7 +1,5 @@
 .project-page {
-  --project-media-width: 958px;
   --project-text-width: 712px;
-  --project-body-width: var(--project-media-width);
   --project-body-inset: 8%;
   --project-sidebar-width: 0px;
   --project-anchor-offset: 110px;
@@ -28,7 +26,7 @@
   display: grid;
   grid-template-columns:
     var(--project-body-inset) var(--project-sidebar-width) minmax(0, 1fr)
-    [text-start] min(var(--project-text-width), var(--project-body-width), calc(100% - 2 * var(--project-body-inset) - var(--project-sidebar-width)))
+    [text-start] min(var(--project-text-width), calc(100% - 2 * var(--project-body-inset) - var(--project-sidebar-width)))
     minmax(0, 1fr) var(--project-body-inset) [cover-end];
   border-bottom: 1px solid #f1f1f1;
 }
@@ -72,7 +70,7 @@
 .project-story {
   width: 100%;
   min-width: 0;
-  max-width: var(--project-body-width);
+  max-width: var(--project-text-width);
   margin-inline: auto;
 }
 .project-story :is(h2, section)[id] { scroll-margin-top: var(--project-anchor-offset); }
@@ -164,19 +162,25 @@
 }
 .case-spacer { height: 1.5em; margin-bottom: 20px; }
 
+.project-content > :last-child,
+.project-prose > section:last-child > :last-child {
+  margin-block-end: 0;
+  padding-block-end: 0;
+}
+
 @media (max-width: 991px) {
   .project-page { --project-anchor-offset: 76px; }
   .project-heading h1 { font-size: 40px; }
   .project-meta { gap: 16px; }
   .project-body { padding-block: 48px 100px; }
   :is(.project-content, .project-prose) h2 { font-size: 1.4rem; }
-  .project-content h3, .project-content ol { width: 90%; }
 }
 
 @media (max-width: 767px) {
-  .project-page { font-size: 14px; padding-bottom: 40px; }
+  .project-body { padding-block-end: 40px; }
+  .project-contents { display: none; }
   :is(.project-content, .project-prose) h2 { font-size: 1.2rem; }
-  :is(.project-content, .project-prose) h3 { font-size: 1rem; }
+  :is(.project-content, .project-prose) h3 { font-size: 19px; }
 }
 
 @media (max-width: 520px) {

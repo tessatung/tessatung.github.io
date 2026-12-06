@@ -3,15 +3,6 @@ import SiteShell from '../layouts/SiteShell.astro';
 
 const projects = [
   {
-    title: 'Design-to-Engineering Handoff',
-    type: 'Design System',
-    summary: 'Scaling design-to-engineering workflows through an automated Figma asset pipeline',
-    href: '/project/automating-design-to-engineering-handoff/',
-    image: 'card-handoff.png',
-    dimensions: [680, 640],
-    name: 'handoff',
-  },
-  {
     title: 'Crypto Earn',
     type: 'Feature Improve',
     summary: 'Improving wallet and earn experiences through clearer asset visibility and reward structures',
@@ -28,6 +19,15 @@ const projects = [
     image: 'card-investnft.png',
     dimensions: [640, 640],
     name: 'investnft',
+  },
+  {
+    title: 'Design-to-Engineering Handoff',
+    type: 'Design System',
+    summary: 'Scaling design-to-engineering workflows through an automated Figma asset pipeline',
+    href: '/project/automating-design-to-engineering-handoff/',
+    image: 'card-handoff.png',
+    dimensions: [680, 640],
+    name: 'handoff',
   },
   {
     title: 'Ｗorca',
@@ -60,10 +60,8 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
           <h2>Crypto Withdrawal Redesign</h2>
           <p class="project-summary">Bringing BTSE’s withdrawal decisions into a single-page flow.</p>
         </div>
-        <div class="withdrawal-card-flow" aria-hidden="true">
-          <span>Select Crypto</span>
-          <span>Set Destination</span>
-          <span>Set Withdrawal Amount</span>
+        <div class="project-image">
+          <img src="/images/withdrawal/img-withdrawal-card.webp" alt="" width="1360" height="580" />
         </div>
       </a>
       {rows.map((row, rowIndex) => (
@@ -195,30 +193,18 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
   .withdrawal-card {
     min-height: 260px;
     height: auto;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding: clamp(20px, 4vw, 56px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding: 0 0 0 clamp(20px, 4vw, 56px);
   }
-  .withdrawal-card-flow {
-    display: grid;
-    gap: 8px;
-    width: min(100%, 370px);
-    justify-self: center;
-    counter-reset: withdrawal-step;
+  .withdrawal-card .project-copy {
+    padding-block: 24px;
   }
-  .withdrawal-card-flow span {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 14px;
-    border: 1px solid #dce1e9;
-    border-radius: 6px;
-    background: #fff;
-    font: 600 14px / 1.4 Raleway, sans-serif;
-    counter-increment: withdrawal-step;
+  .withdrawal-card .project-image {
+    margin: 16px 16px 16px 0;
   }
-  .withdrawal-card-flow span::before {
-    color: #354c9c;
-    content: counter(withdrawal-step, decimal-leading-zero);
+  .withdrawal-card .project-image img {
+    object-fit: contain;
+    transform: scale(1.1);
   }
 
   @media (min-width: 1440px) {
@@ -233,10 +219,12 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
     .intro { margin-top: 64px; }
     .project-row, .project-row + .project-row { grid-template-columns: minmax(0, 1fr); }
     .project { padding-inline-end: 40px; }
+    .withdrawal-card { padding-inline-end: 0; }
   }
   @media (max-width: 767px) {
     .intro { padding-top: 5%; }
     .intro h1 { font-size: 28px; }
+    .project-summary { font-size: 17px; }
     .project {
       display: flex;
       flex-direction: column;
@@ -256,7 +244,13 @@ const rows = [projects.slice(0, 2), projects.slice(2)];
     .project h2 { font-size: 24px; }
   }
   @media (max-width: 767px) {
-    .project.withdrawal-card { height: auto; gap: 16px; padding: 20px; }
+    .project.withdrawal-card { min-height: 0; block-size: auto; padding: 0; }
+    .withdrawal-card .project-copy { padding: 20px; }
+    .withdrawal-card .project-image {
+      flex: none;
+      aspect-ratio: 1360 / 580;
+      margin: 0 16px 16px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .project { transition: none; }

@@ -1,5 +1,4 @@
 .project-page.withdrawal {
-  --project-body-width: var(--project-text-width);
   --withdrawal-line: #e8e9eb;
   --withdrawal-wash: #f7f7f7;
 }
@@ -95,6 +94,16 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+@media (max-width: 520px) {
+  .discovery-diagram-connector {
+    height: 80px;
+    font-size: clamp(11px, 4.2cqi, 13px);
+  }
+  .discovery-diagram-connector svg {
+    inset-inline-start: -8%;
+    width: 116%;
+  }
 }
 .discovery-diagram-flow { display: none; }
 @media (prefers-reduced-motion: no-preference) {
