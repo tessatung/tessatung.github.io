@@ -51,29 +51,30 @@ const redesignedFlows = [
   <Fragment slot="custom-content">
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Overview</h2>
-      <p class="prose">BTSE’s crypto withdrawal flow split key decisions across multiple pages. The redesign brought crypto and fiat withdrawals into a single-page structure, with a destination step tailored to each type of transfer.</p>
-      <p class="prose">As a Product Designer, I evaluated BTSE’s existing flow, benchmarked Binance and OKX, and compared findings with another designer. We agreed to bring the steps together so people could revisit a choice without leaving the withdrawal page.</p>
+      <p class="prose">BTSE’s previous crypto withdrawal flow split key decisions across multiple pages, making it hard to revisit a choice. We brought crypto and fiat withdrawals into a shared single-page structure so people could change earlier choices in place. The destination step still differs by transfer type: crypto asks for a network and wallet address, while fiat asks for a payout method based on the selected currency.</p>
+      <p class="prose">In my walkthrough, I found that fees only appeared after I chose a network. Going back to compare another network’s fee returned me to Wallet, where I had to restart the withdrawal. I brought that finding into our review and worked with another designer to turn our observations into a shared direction for the redesign.</p>
     </section>
 
     <section id="discovery" aria-labelledby="discovery-heading">
       <h2 id="discovery-heading">Discovery</h2>
-      <p class="prose">We used expert evaluation and competitive benchmarking to examine where people had to look for information or go back to an earlier step.</p>
-      <div class="comparison research-summary">
-        <div class="comparison-grid">
-          <div class="comparison-panel">
-            <h3>Independent evaluations</h3>
-            <p>We each walked through BTSE’s flow and recorded observations independently. In my walkthrough, trying to compare network fees sent me back to Wallet.</p>
-          </div>
-          <div class="comparison-panel">
-            <h3>Competitive benchmark</h3>
-            <p>Binance showed fees in the network selector and opened Address Book in a new tab. OKX surfaced the on-chain option before asking for a destination address.</p>
-          </div>
-        </div>
-        <div class="research-synthesis">
-          <h3>Research synthesis</h3>
-          <p>We compared our notes across the three products and mapped common issues to the points where a withdrawal required a decision.</p>
-        </div>
-      </div>
+      <p class="prose">We examined where key information appeared in the withdrawal flow and which steps made it difficult to revisit a decision.</p>
+      <ol class="comparison research-flow" aria-label="Discovery research process" role="list">
+        <li class="comparison-panel">
+          <h3>Evaluate independently</h3>
+          <p><strong>Expert evaluation:</strong> Another designer and I each walked through BTSE’s withdrawal flow.</p>
+          <p><strong>Competitive benchmarking:</strong> We each reviewed Binance and OKX.</p>
+          <span class="research-flow-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="comparison-panel">
+          <h3>Compare and synthesize</h3>
+          <p>We compared our notes and mapped the issues to the decisions people needed to make during a withdrawal.</p>
+          <span class="research-flow-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="comparison-panel">
+          <h3>Three core usability problems</h3>
+          <p>Fees appeared late, address management interrupted the flow, and guidance was easy to miss.</p>
+        </li>
+      </ol>
     </section>
 
     <section id="problems" aria-labelledby="problems-heading">
@@ -81,19 +82,31 @@ const redesignedFlows = [
       <div class="problem-panel">
         <figure class="problem-journey">
           <figcaption class="eyebrow">Previous crypto withdrawal flow</figcaption>
-          <ol class="journey-steps">
-            <li><strong>Select currency</strong></li>
+          <ol class="journey-steps" role="list">
             <li>
-              <strong>Select network and withdrawal method</strong>
-              <span>01 · Fees unavailable</span>
-              <span>02 · Address Book redirect</span>
+              <strong>Select currency</strong>
+              <span class="journey-arrow" aria-hidden="true">→</span>
+            </li>
+            <li>
+              <strong>Select network</strong>
+              <span>Fees unavailable</span>
+              <span>Address Book redirect</span>
+              <span class="journey-arrow" aria-hidden="true">→</span>
             </li>
             <li>
               <strong>Enter withdrawal details</strong>
-              <span>01 · Fee appears</span>
-              <span>03 · Limited review</span>
+              <span>Limited review</span>
+              <span class="journey-arrow" aria-hidden="true">→</span>
             </li>
+            <li class="journey-fee"><strong>See network fee</strong></li>
           </ol>
+          <div class="journey-return">
+            <span aria-hidden="true">↶</span>
+            <div>
+              <strong>Back to Wallet to compare another fee</strong>
+              <p>In my expert evaluation, going back from Withdrawal Details returned me to Wallet. I had to reopen the withdrawal and repeat currency and network selection to see another fee.</p>
+            </div>
+          </div>
         </figure>
         <ol class="problem-list">
           <li><div><h3>Fees appear after network selection</h3><p>Comparing fees requires going back to an earlier decision and repeating steps.</p></div></li>
@@ -161,34 +174,31 @@ const redesignedFlows = [
       <div class="decision">
         <p class="decision-label"><span>01</span> Decision support</p>
         <h3>Enable network comparison before selection</h3>
-        <p class="prose">When I tried to compare fees, the network list showed no fees. The fee appeared on the withdrawal details page, and going back to change the network sent me to Wallet. Binance showed fees directly in its network selector.</p>
-        <p class="prose">In the redesign, the network selector shows a fee column beside the available networks in Set Destination. That lets users compare costs before selecting a network and check that it matches the receiving wallet.</p>
-        <div class="comparison decision-evidence">
+        <p class="prose">The old selector showed the available networks. To see a fee, I had to choose a network and open Withdrawal Details. Binance’s selector showed that the fee could be available at the point of choice.</p>
+        <p class="prose">The redesigned selector places a Network fee column alongside the network names in Set Destination. People can compare fees in the same list while checking which network their receiving wallet supports.</p>
+        <div class="comparison decision-evidence network-evidence">
           <div class="comparison-grid">
-            <div class="comparison-panel">
-              <p class="eyebrow">Before</p>
-              <figure>
-                <a href="/images/withdrawal/previous-network-selection.png" target="_blank" rel="noopener" aria-label="Open the previous network selector crop in a new tab">
-                  <img src="/images/withdrawal/previous-network-selection.png" width="310" height="142" loading="lazy" alt="Previous BTSE USDT withdrawal screen showing network options without fees" />
-                </a>
-                <figcaption class="caption">Network options show no fee at selection.</figcaption>
-              </figure>
-              <figure>
-                <a href="/images/withdrawal/previous-fee-detail.png" target="_blank" rel="noopener" aria-label="Open the previous fee detail crop in a new tab">
-                  <img src="/images/withdrawal/previous-fee-detail.png" width="310" height="27" loading="lazy" alt="Fee row on the subsequent withdrawal details page" />
-                </a>
-                <figcaption class="caption">The fee appears on the following page.</figcaption>
-              </figure>
-            </div>
-            <div class="comparison-panel">
-              <p class="eyebrow">Redesign</p>
-              <figure>
-                <a href="/images/withdrawal/redesigned-network-selector.png" target="_blank" rel="noopener" aria-label="Open the redesigned network selector crop in a new tab">
-                  <img src="/images/withdrawal/redesigned-network-selector.png" width="356" height="288" loading="lazy" alt="Expanded network selector in the redesign with Network and Network fee columns" />
-                </a>
-                <figcaption class="caption">Fees appear beside each network before selection.</figcaption>
-              </figure>
-            </div>
+            <WithdrawalEvidence label="Before" screenshots={[
+              {
+                file: 'previous-network-selection', width: 310, height: 142,
+                alt: 'Previous USDT withdrawal screen with network options and no fees beside them',
+                caption: 'The available networks appear without fees.',
+                highlight: { x: 2, y: 61, width: 82, height: 36 },
+              },
+              {
+                file: 'previous-fee-detail', width: 310, height: 27,
+                alt: 'Fee row on the subsequent withdrawal details page',
+                caption: 'The fee appears on the next page, after network selection.',
+              },
+            ]} />
+            <WithdrawalEvidence label="Redesign" screenshots={[
+              {
+                file: 'redesigned-network-selector', width: 356, height: 288,
+                alt: 'Expanded selector with a fee column aligned with the available networks',
+                caption: 'The highlighted column shows each network’s fee before selection.',
+                highlight: { x: 76, y: 29, width: 21, height: 69 },
+              },
+            ]} />
           </div>
         </div>
       </div>
@@ -197,8 +207,8 @@ const redesignedFlows = [
         <p class="decision-label"><span>02</span> Interaction continuity</p>
         <h3>Keep address management within the flow</h3>
         <p class="prose">When I opened the address selector without a saved address, Manage Addresses took me to a separate Address Book page. With saved addresses, the selector offered no equivalent entry.</p>
-        <p class="prose">The redesign puts Add New Address in the destination selector whether the list is empty or already has saved addresses. It opens a form over the withdrawal page, so people can add an address without navigating away.</p>
-        <p class="prose">People can still enter an address by scanning a QR code. The design also shows a verification step and a success message when adding a saved address.</p>
+        <p class="prose">The redesigned destination selector puts Add New Address in the same place in both states. The action opens a form over the withdrawal page, keeping the transaction in context while someone adds an address.</p>
+        <p class="prose">The form keeps QR scanning available alongside manual entry. The design also includes verification and a success message for saving the address.</p>
         <div class="comparison decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
@@ -217,12 +227,14 @@ const redesignedFlows = [
               {
                 file: 'redesigned-address-empty', width: 455, height: 136,
                 alt: 'Empty destination selector with the Add New Address action',
-                caption: 'Add New Address is available in the empty state.',
+                caption: 'Empty state. Add New Address is the entry point.',
+                highlight: { x: 34, y: 74, width: 32, height: 21 },
               },
               {
                 file: 'redesigned-address-saved', width: 455, height: 148,
                 alt: 'Destination selector with two redacted saved addresses and the Add New Address action',
-                caption: 'The same action stays visible when saved addresses are listed.',
+                caption: 'Saved addresses. The same action appears below the list.',
+                highlight: { x: 34, y: 76, width: 32, height: 18 },
               },
               {
                 file: 'redesigned-address-form', width: 560, height: 467,
@@ -237,23 +249,24 @@ const redesignedFlows = [
       <div class="decision">
         <p class="decision-label"><span>03</span> Error prevention</p>
         <h3>Support review before submission</h3>
-        <p class="prose">The previous flow gave people limited room to review the transaction as a whole. My Binance walkthrough showed how a network reminder and a final review could help people catch a mismatch before submitting.</p>
-        <p class="prose">The redesign makes network compatibility guidance available in Withdrawal Details. The confirmation screen repeats the warning for the selected network, where people can check it against the destination address before sending funds.</p>
-        <p class="prose">The confirmation shows the withdrawal amount, the fee, and what the recipient will receive. The additional review gives people a deliberate pause before they authorize a transfer. A separate security screen handles email and two-factor authentication.</p>
+        <p class="prose">The previous flow gave people limited room to review the transaction as a whole. In my Binance walkthrough, I saw a network reminder and a dedicated review screen that gave people two chances to catch a mismatch.</p>
+        <p class="prose">Withdrawal Details explains network compatibility. The confirmation brings the selected network, destination address, fee and amount after fees together, with a warning specific to the selected network.</p>
+        <p class="prose">The review gives people a chance to catch a mismatch before funds are sent. Email verification and two-factor authentication have their own security screen.</p>
         <div class="comparison decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Network guidance" screenshots={[
               {
                 file: 'redesigned-withdrawal-guidance', width: 560, height: 443,
                 alt: 'Withdrawal Details dialog with a redacted token contract address and notes on network compatibility, irreversible transfers and fees',
-                caption: 'Withdrawal Details explains what to check before confirming.',
+                caption: 'Withdrawal Details tells people to match the selected network to the receiving wallet.',
               },
             ]} />
             <WithdrawalEvidence label="Transaction review and authentication" screenshots={[
               {
                 file: 'redesigned-withdrawal-confirmation', width: 560, height: 544,
                 alt: 'Confirmation dialog showing the amount after fees, redacted addresses, selected network and a warning about permanent loss',
-                caption: 'Confirmation brings the amount, fee, destination and network together.',
+                caption: 'Confirmation puts the selected network’s warning beside the transaction details.',
+                highlight: { x: 4, y: 66, width: 92, height: 15 },
               },
               {
                 file: 'redesigned-security-authentication', width: 560, height: 473,

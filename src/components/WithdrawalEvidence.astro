@@ -5,6 +5,7 @@ type Screenshot = {
   height: number;
   alt: string;
   caption: string;
+  highlight?: { x: number; y: number; width: number; height: number };
 };
 
 interface Props {
@@ -17,12 +18,21 @@ const { label, screenshots } = Astro.props;
 
 <div class="comparison-panel">
   <p class="eyebrow">{label}</p>
-  {screenshots.map(({ file, width, height, alt, caption }) => {
+  {screenshots.map(({ file, width, height, alt, caption, highlight }) => {
     const src = `/images/withdrawal/${file}.png`;
     return (
       <figure>
         <a href={src} target="_blank" rel="noopener" aria-label={`Open screenshot in a new tab. ${alt}`}>
-          <img src={src} width={width} height={height} loading="lazy" alt={alt} />
+          <span class="evidence-image">
+            <img src={src} width={width} height={height} loading="lazy" alt={alt} />
+            {highlight && (
+              <span
+                class="evidence-highlight"
+                aria-hidden="true"
+                style={`left:${highlight.x}%;top:${highlight.y}%;width:${highlight.width}%;height:${highlight.height}%`}
+              />
+            )}
+          </span>
         </a>
         <figcaption class="caption">{caption}</figcaption>
       </figure>
