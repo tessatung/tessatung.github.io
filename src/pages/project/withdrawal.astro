@@ -7,7 +7,6 @@ const sections = {
   overview: 'Overview',
   discovery: 'Discovery',
   problems: 'Problems identified',
-  flow: 'From multiple pages to a single page',
   decisions: 'Key design decisions',
   outcome: 'Outcome',
   'measuring-success': 'Measuring success',
@@ -50,7 +49,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     <section id="discovery" aria-labelledby="discovery-heading">
       <h2 id="discovery-heading">Discovery</h2>
       <p class="prose">Another designer and I independently reviewed BTSE's withdrawal flow and compared it with Binance and OKX. We then combined our findings to identify three main usability problems.</p>
-      <ol class="research-flow" aria-label="Discovery research process" role="list">
+      <ol class="research-flow project-media-block" aria-label="Discovery research process" role="list">
         <li class="research-sources">
           <ul class="research-inputs" aria-label="Research sources" role="list">
             <li class="comparison-panel"><strong>Tessa</strong> — Independent review</li>
@@ -71,32 +70,34 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
 
     <section id="problems" aria-labelledby="problems-heading">
       <h2 id="problems-heading">Problems identified</h2>
-      <div class="problem-content">
-        <figure class="problem-journey">
-          <figcaption class="eyebrow">Previous crypto withdrawal flow</figcaption>
-          <ol class="journey-steps" role="list">
-            <li>
-              <strong>{previousCryptoPages[0]}</strong>
-              <span class="journey-arrow" aria-hidden="true">→</span>
-            </li>
-            <li>
-              <strong>{previousCryptoPages[1]}</strong>
-              <span>Fees not shown; address book redirect</span>
-              <span class="journey-arrow" aria-hidden="true">→</span>
-            </li>
-            <li>
-              <strong>{previousCryptoPages[2]}</strong>
-              <span>Fees shown; limited review</span>
-            </li>
-          </ol>
-          <div class="journey-return">
-            <span aria-hidden="true">↶</span>
-            <div>
-              <strong>Back to Wallet → Restart withdrawal</strong>
-              <p>Returning to compare another network's fee sent me back to Wallet during the evaluation.</p>
+      <div>
+        <div class="project-media-block">
+          <figure class="problem-journey">
+            <figcaption class="eyebrow">Previous crypto withdrawal flow</figcaption>
+            <ol class="journey-steps" role="list">
+              <li>
+                <strong>{previousCryptoPages[0]}</strong>
+                <span class="journey-arrow" aria-hidden="true">→</span>
+              </li>
+              <li>
+                <strong>{previousCryptoPages[1]}</strong>
+                <span>Fees not shown; address book redirect</span>
+                <span class="journey-arrow" aria-hidden="true">→</span>
+              </li>
+              <li>
+                <strong>{previousCryptoPages[2]}</strong>
+                <span>Fees shown; limited review</span>
+              </li>
+            </ol>
+            <div class="journey-return">
+              <span aria-hidden="true">↶</span>
+              <div>
+                <strong>Back to Wallet → Restart withdrawal</strong>
+                <p>Returning to compare another network's fee sent me back to Wallet during the evaluation.</p>
+              </div>
             </div>
-          </div>
-        </figure>
+          </figure>
+        </div>
         <ol class="problem-list">
           <li><div><h3>Withdrawal fees appear too late</h3><p>Users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p></div></li>
           <li><div><h3>Address management interrupts the withdrawal</h3><p>Adding or managing a wallet address could take users away from the withdrawal page. Access to address management also differed depending on whether users had saved addresses.</p></div></li>
@@ -105,61 +106,50 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
       </div>
     </section>
 
-    <section id="flow" aria-labelledby="flow-heading">
-      <h2 id="flow-heading">From multiple pages to a single page</h2>
-      <p class="prose">We brought the withdrawal steps together on one page so users could change earlier selections without restarting the process.</p>
-      <figure class="flow-comparison">
-        <div class="flow-stage">
-          <p class="eyebrow">Before</p>
-          <h3>Separate pages</h3>
-          <ol class="flow-pages" role="list">
-            {previousCryptoPages.map((page, index) => (
-              <li class="flow-page">
-                <span class="flow-page-label">Page {index + 1}</span>
-                <strong>{page}</strong>
-                {index < previousCryptoPages.length - 1 && <span class="flow-page-arrow" aria-hidden="true">→</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div class="flow-stage">
-          <p class="eyebrow">After</p>
-          <h3>One page, three steps</h3>
-          <div class="flow-screen">
-            <ol class="flow-screen-steps" role="list">
-              {redesignedCryptoSteps.map((step, index) => (
-                <li class:list={{ 'flow-destination': index === 1 }}>
-                  <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
-                  <div>
-                    <strong>{step}</strong>
-                    {index === 1 && <p>Choose a network and wallet address.</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </figure>
-      <div class="decision-evidence destination-evidence">
-        <WithdrawalEvidence label="Crypto · Set Destination" screenshots={[
-          {
-            file: 'redesigned-network-selector', width: 356, height: 288,
-            alt: 'Crypto withdrawal destination with the network selector expanded',
-            caption: 'Choose a network in Set Destination.',
-          },
-        ]} />
-      </div>
-    </section>
-
     <section id="decisions" aria-labelledby="decisions-heading">
       <h2 id="decisions-heading">Key design decisions</h2>
-      <div class="decision">
-        <div class="decision-copy">
-          <h3>Show withdrawal fees upfront</h3>
-          <p class="prose">Previously, users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p>
-          <p class="prose">I moved the fee information into the network selector so users can compare their options before choosing a network.</p>
+      <section id="flow" aria-labelledby="flow-heading">
+        <h3 id="flow-heading">From multiple pages to a single page</h3>
+        <div class="project-media-block">
+          <figure class="flow-comparison">
+            <div class="flow-stage">
+              <p class="eyebrow">Before</p>
+              <h4>Separate pages</h4>
+              <ol class="flow-pages" role="list">
+                {previousCryptoPages.map((page, index) => (
+                  <li class="flow-page">
+                    <span class="flow-page-label">Page {index + 1}</span>
+                    <strong>{page}</strong>
+                    {index < previousCryptoPages.length - 1 && <span class="flow-page-arrow" aria-hidden="true">→</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div class="flow-stage">
+              <p class="eyebrow">After</p>
+              <h4>One page, three steps</h4>
+              <div class="flow-screen">
+                <ol class="flow-screen-steps" role="list">
+                  {redesignedCryptoSteps.map((step, index) => (
+                    <li class:list={{ 'flow-destination': index === 1 }}>
+                      <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
+                      <div>
+                        <strong>{step}</strong>
+                        {index === 1 && <p>Choose a network and wallet address.</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </figure>
         </div>
-        <div class="decision-evidence network-evidence">
+        <p class="prose">We brought the withdrawal steps together on one page so users could change earlier selections without restarting the process.</p>
+      </section>
+
+      <div class="decision project-content-group">
+        <h3>Show withdrawal fees upfront</h3>
+        <div class="project-media-block decision-evidence network-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
               {
@@ -175,7 +165,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
                 highlight: { x: 87, y: 6, width: 12, height: 53 },
               },
             ]} />
-            <WithdrawalEvidence label="Redesign" screenshots={[
+            <WithdrawalEvidence label="After" screenshots={[
               {
                 file: 'redesigned-network-selector', width: 356, height: 288,
                 alt: 'Expanded selector with a fee column aligned with the available networks',
@@ -185,15 +175,13 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             ]} />
           </div>
         </div>
+        <p class="prose">Previously, users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p>
+        <p class="prose">I moved the fee information into the network selector so users can compare their options before choosing a network.</p>
       </div>
 
-      <div class="decision">
-        <div class="decision-copy">
-          <h3 id="address-management">Keep address management within the flow</h3>
-          <p class="prose">Previously, adding or managing a wallet address could take users away from the withdrawal page. The available options also differed depending on whether users had saved addresses.</p>
-          <p class="prose">The redesign puts Add New Address in the destination selector in both states. It opens a modal over the current withdrawal page, so users can add an address without navigating to Address Book.</p>
-        </div>
-        <div class="decision-evidence">
+      <div class="decision project-content-group">
+        <h3 id="address-management">Keep address management within the flow</h3>
+        <div class="project-media-block decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
               {
@@ -212,7 +200,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
                 caption: 'Saved addresses. The selector had no add or manage action.',
               },
             ]} />
-            <WithdrawalEvidence label="Redesign" screenshots={[
+            <WithdrawalEvidence label="After" screenshots={[
               {
                 file: 'redesigned-address-empty', width: 455, height: 136,
                 alt: 'Empty destination selector with the Add New Address action',
@@ -228,7 +216,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             ]} />
           </div>
         </div>
-        <div class="decision-evidence comparison-grid">
+        <div class="project-media-block decision-evidence comparison-grid">
           <WithdrawalEvidence label="Add an address" screenshots={[
             {
               file: 'redesigned-address-form', width: 560, height: 467,
@@ -244,16 +232,13 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             },
           ]} />
         </div>
+        <p class="prose">Previously, adding or managing a wallet address could take users away from the withdrawal page. The available options also differed depending on whether users had saved addresses.</p>
+        <p class="prose">The redesign puts Add New Address in the destination selector in both states. It opens a modal over the current withdrawal page, so users can add an address without navigating to Address Book.</p>
       </div>
 
-      <div class="decision">
-        <div class="decision-copy">
-          <h3 id="withdrawal-confirmation">Review transaction details before submitting</h3>
-          <p class="prose">Crypto withdrawals are generally irreversible once processed, making it important for users to check their transaction details before submitting.</p>
-          <p class="prose">I introduced a confirmation step that allows users to review critical information before proceeding with the withdrawal.</p>
-          <p class="prose">While the redesigned flow removes unnecessary navigation, this additional step is designed to help prevent costly mistakes.</p>
-        </div>
-        <div class="decision-evidence">
+      <div class="decision project-content-group">
+        <h3 id="withdrawal-confirmation">Review transaction details before submitting</h3>
+        <div class="project-media-block decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Network guidance" screenshots={[
               {
@@ -277,7 +262,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             ]} />
           </div>
         </div>
-        <div class="decision-evidence comparison-grid">
+        <div class="project-media-block decision-evidence comparison-grid">
           <WithdrawalEvidence label="Security authentication" screenshots={[
             {
               file: 'redesigned-security-authentication', width: 560, height: 473,
@@ -293,6 +278,9 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             },
           ]} />
         </div>
+        <p class="prose">Crypto withdrawals are generally irreversible once processed, making it important for users to check their transaction details before submitting.</p>
+        <p class="prose">I introduced a confirmation step that allows users to review critical information before proceeding with the withdrawal.</p>
+        <p class="prose">While the redesigned flow removes unnecessary navigation, this additional step is designed to help prevent costly mistakes.</p>
       </div>
     </section>
 

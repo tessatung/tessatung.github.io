@@ -108,12 +108,21 @@
   font: 600 28px / 1.2 Raleway, sans-serif;
   scroll-margin-top: 96px;
 }
-.project-content h2 { margin-block: 80px 10px; }
-.project-content h3 { margin-block: 14px 6px; }
-.project-content > :is(h2, blockquote):first-child { margin-top: 0; }
+.project-content h2,
+.project-prose > section > h2 { margin-block: 80px 10px; }
+.project-content h3,
+.project-prose :is(section, .project-content-group) > h3 { margin-block: 14px 6px; }
+.project-content > :is(h2, blockquote):first-child,
+.project-prose > section:first-child > h2:first-child { margin-top: 0; }
 :is(.project-content, .project-prose) h3 { font-size: 20px; }
-.project-content p { margin-bottom: 20px; }
-.project-content ul, .project-content ol {
+.project-content p,
+.project-prose :is(section, .project-content-group) > p { margin-bottom: 20px; }
+.project-prose :is(section, .project-content-group) {
+  display: flex;
+  flex-direction: column;
+}
+.project-content ul, .project-content ol,
+.project-prose > section > ul {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -136,7 +145,8 @@
   color: #3a3939;
   font-style: normal;
 }
-.project-content figure {
+.project-content figure,
+.project-prose .project-media-block {
   width: 100%;
   max-width: var(--project-text-width);
   margin-bottom: 10px;
