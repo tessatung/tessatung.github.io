@@ -1,11 +1,14 @@
 ---
+type Highlight = { x: number; y: number; width: number; height: number };
+
 type Screenshot = {
   file: string;
   width: number;
   height: number;
   alt: string;
   caption: string;
-  highlight?: { x: number; y: number; width: number; height: number };
+  maxWidth?: number;
+  highlight?: Highlight | Highlight[];
 };
 
 interface Props {
@@ -18,20 +21,21 @@ const { label, screenshots } = Astro.props;
 
 <div class="comparison-panel">
   <p class="eyebrow">{label}</p>
-  {screenshots.map(({ file, width, height, alt, caption, highlight }) => {
+  {screenshots.map(({ file, width, height, alt, caption, maxWidth, highlight }) => {
     const src = `/images/withdrawal/${file}.png`;
+    const highlights = highlight ? [highlight].flat() : [];
     return (
-      <figure>
+      <figure style={maxWidth ? `max-width:${maxWidth}px` : undefined}>
         <a href={src} target="_blank" rel="noopener" aria-label={`Open screenshot in a new tab. ${alt}`}>
           <span class="evidence-image">
             <img src={src} width={width} height={height} loading="lazy" alt={alt} />
-            {highlight && (
+            {highlights.map(({ x, y, width, height }) => (
               <span
                 class="evidence-highlight"
                 aria-hidden="true"
-                style={`left:${highlight.x}%;top:${highlight.y}%;width:${highlight.width}%;height:${highlight.height}%`}
+                style={`left:${x}%;top:${y}%;width:${width}%;height:${height}%`}
               />
-            )}
+            ))}
           </span>
         </a>
         <figcaption class="caption">{caption}</figcaption>
