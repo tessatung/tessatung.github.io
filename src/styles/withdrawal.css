@@ -35,6 +35,10 @@
   font-weight: 600;
   content: counter(step, decimal-leading-zero);
 }
+.problem-list .problem-with-image {
+  grid-template-columns: 34px minmax(0, 2fr) minmax(0, 3fr);
+}
+.problem-image { margin: 0; }
 
 #withdrawal-top { scroll-margin-top: 80px; }
 
@@ -49,60 +53,17 @@
   border-radius: 6px;
   background: #fff;
 }
-.problem-journey {
-  padding: 18px;
+.fee-image-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--withdrawal-line);
   border-radius: 6px;
   background: var(--withdrawal-wash);
-}
-.journey-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-}
-.journey-steps li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 12px;
-  border: 1px solid var(--withdrawal-line);
-  border-radius: 5px;
-  background: #fff;
-}
-.journey-steps span { color: var(--project-muted); }
-.journey-arrow {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 100%;
-  width: 26px;
-  transform: translateY(-50%);
-  text-align: center;
-}
-.journey-return {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: 1px dashed #c6c6c6;
-  border-radius: 5px;
+  color: var(--project-muted);
   font-size: 14px;
 }
-.journey-return::before {
-  position: absolute;
-  inset-block-end: 100%;
-  inset-inline-start: calc(83.333% + 8px);
-  height: 15px;
-  border-inline-start: 1px dashed #888;
-  content: '';
-}
-.journey-return p { margin-top: 4px; color: var(--project-muted); }
+.problem-list p + p { margin-top: 20px; }
 .withdrawal .project-prose .problem-list h3 { margin-bottom: 8px; }
 .problem-list li { padding-block: 28px; }
 .problem-list li + li { border-top: 1px solid var(--withdrawal-line); }
@@ -242,15 +203,9 @@
   .problem-list li { padding-block: 24px; }
 }
 @media (max-width: 767px) {
-  .comparison-grid,
-  .journey-steps { grid-template-columns: minmax(0, 1fr); }
-  .journey-arrow {
-    inset-block-start: 100%;
-    inset-inline-start: 50%;
-    line-height: 26px;
-    transform: translateX(-50%) rotate(90deg);
-  }
-  .journey-return::before { inset-inline-start: 50%; }
+  .comparison-grid { grid-template-columns: minmax(0, 1fr); }
+  .problem-list .problem-with-image { grid-template-columns: 34px minmax(0, 1fr); }
+  .problem-with-image > div { grid-column: 2; }
 }
 @media print {
   .withdrawal { padding: 0; }

@@ -41,7 +41,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Overview</h2>
       <p class="prose">BTSE's previous crypto withdrawal flow required users to navigate across multiple pages. Changing an earlier selection could mean starting the withdrawal over.</p>
-      <p class="prose">We redesigned fiat and crypto withdrawals into a single-page experience, making it easier for users to change their selections without leaving the page.</p>
+      <p class="prose">We redesigned crypto withdrawals into a single-page experience, making it easier for users to change their selections without leaving the page.</p>
       <p class="prose">My role covered UX evaluation, flow redesign, interaction design, and UI design for both desktop and mobile.</p>
     </section>
 
@@ -62,35 +62,17 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     <section id="problems" aria-labelledby="problems-heading">
       <h2 id="problems-heading">{sections.problems}</h2>
       <div>
-        <div class="project-media-block">
-          <figure class="problem-journey">
-            <figcaption class="eyebrow">Previous crypto withdrawal flow</figcaption>
-            <ol class="journey-steps" role="list">
-              <li>
-                <strong>{previousCryptoPages[0]}</strong>
-                <span class="journey-arrow" aria-hidden="true">→</span>
-              </li>
-              <li>
-                <strong>{previousCryptoPages[1]}</strong>
-                <span>Fees not shown; address book redirect</span>
-                <span class="journey-arrow" aria-hidden="true">→</span>
-              </li>
-              <li>
-                <strong>{previousCryptoPages[2]}</strong>
-                <span>Fees shown; limited review</span>
-              </li>
-            </ol>
-            <div class="journey-return">
-              <span aria-hidden="true">↶</span>
-              <div>
-                <strong>Back to Wallet → Restart withdrawal</strong>
-                <p>Returning to compare another network's fee sent me back to Wallet during the evaluation.</p>
-              </div>
-            </div>
-          </figure>
-        </div>
         <ol class="problem-list">
-          <li><div><h3>Withdrawal fees appear too late</h3><p>Users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p></div></li>
+          <li class="problem-with-image">
+            <figure class="problem-image" aria-hidden="true">
+              <div class="fee-image-placeholder">Image placeholder</div>
+            </figure>
+            <div>
+              <h3>Withdrawal fees appear too late</h3>
+              <p>On BTSE, users had to navigate through three pages and enter their withdrawal amount before seeing the fee. Binance displayed fees directly in the network selector on a single page.</p>
+              <p>This made comparing network fees on BTSE unnecessarily difficult, as users had to restart the withdrawal process to check another network.</p>
+            </div>
+          </li>
           <li><div><h3>Address management interrupts the withdrawal</h3><p>Adding or managing a wallet address could take users away from the withdrawal page. Access to address management also differed depending on whether users had saved addresses.</p></div></li>
           <li><div><h3>Critical transaction details are easy to overlook</h3><p>Network requirements were easy to miss, and users had limited opportunities to review transaction details before submitting a withdrawal.</p></div></li>
         </ol>
