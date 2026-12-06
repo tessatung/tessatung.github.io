@@ -13,8 +13,19 @@ const sections = {
   reflection: 'Reflection',
 };
 
-const cryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'];
-const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdrawal Amount'];
+const previousCryptoPages = ['Select currency', 'Select network and withdrawal method', 'Enter withdrawal details'];
+const redesignedFlows = [
+  {
+    label: 'Crypto',
+    steps: ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'],
+    destination: 'Select a network and enter or choose a wallet address.',
+  },
+  {
+    label: 'Fiat',
+    steps: ['Select Currency', 'Select Payout Destination', 'Set Withdrawal Amount'],
+    destination: 'Choose a payout method based on the currency. For Standard Bank Transfer, select a bank account.',
+  },
+];
 ---
 
 <ProjectLayout
@@ -24,42 +35,66 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
   sections={sections}
   meta={{
     role: 'Product Designer',
-    collaboration: 'Independent evaluations with another designer',
+    collaboration: '2 Product Designers',
     scope: 'Fiat and crypto withdrawals',
+    responsibilities: 'Expert evaluation, competitive benchmarking, and synthesis',
   }}
   id="withdrawal-top"
   class="withdrawal"
   animate={false}
 >
-  <figure slot="cover" class="project-hero withdrawal-hero">
-    <figcaption>
-      <p class="eyebrow">BTSE · Withdrawal</p>
-      <p class="hero-heading">Clarity at every step.</p>
-      <p>A more continuous withdrawal experience, with key information available when it matters.</p>
-      <p class="caption">Conceptual illustration of the crypto flow</p>
-    </figcaption>
-    <div class="flow-preview">
-      <div class="preview-header"><strong>Withdraw</strong><span>Crypto</span></div>
-      <ol>
-        {cryptoSteps.map((step) => <li>{step}</li>)}
-      </ol>
-    </div>
-  </figure>
+  <div slot="cover" class="project-hero withdrawal-hero">
+    <img src="/images/withdrawal/cover-crypto.png" width="505" height="432" fetchpriority="high" alt="BTSE’s redesigned Crypto withdrawal screen with asset, destination and amount steps" />
+    <img src="/images/withdrawal/cover-cash.png" width="505" height="432" alt="BTSE’s redesigned Cash withdrawal screen with currency, payout destination and amount steps" />
+  </div>
 
   <Fragment slot="custom-content">
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Overview</h2>
-      <p class="prose">The goal was to improve BTSE’s fiat and crypto withdrawal experience by making key information easier to find and reducing backtracking across the transaction.</p>
+      <p class="prose">BTSE’s crypto withdrawal flow split key decisions across multiple pages. The redesign brought crypto and fiat withdrawals into a single-page structure, with a destination step tailored to each type of transfer.</p>
+      <p class="prose">As a Product Designer, I evaluated BTSE’s existing flow, benchmarked Binance and OKX, and compared findings with another designer. We agreed to bring the steps together so people could revisit a choice without leaving the withdrawal page.</p>
     </section>
 
     <section id="discovery" aria-labelledby="discovery-heading">
       <h2 id="discovery-heading">Discovery</h2>
-      <p class="prose">Another designer and I independently evaluated BTSE’s existing withdrawal experience and benchmarked Binance and OKX. We then compared our findings to identify where the flow created avoidable work.</p>
+      <p class="prose">We used expert evaluation and competitive benchmarking to examine where people had to look for information or go back to an earlier step.</p>
+      <div class="comparison research-summary">
+        <div class="comparison-grid">
+          <div class="comparison-panel">
+            <h3>Independent evaluations</h3>
+            <p>We each walked through BTSE’s flow and recorded observations independently. In my walkthrough, trying to compare network fees sent me back to Wallet.</p>
+          </div>
+          <div class="comparison-panel">
+            <h3>Competitive benchmark</h3>
+            <p>Binance showed fees in the network selector and opened Address Book in a new tab. OKX surfaced the on-chain option before asking for a destination address.</p>
+          </div>
+        </div>
+        <div class="research-synthesis">
+          <h3>Research synthesis</h3>
+          <p>We compared our notes across the three products and mapped common issues to the points where a withdrawal required a decision.</p>
+        </div>
+      </div>
     </section>
 
     <section id="problems" aria-labelledby="problems-heading">
       <h2 id="problems-heading">Problem framing</h2>
       <div class="problem-panel">
+        <figure class="problem-journey">
+          <figcaption class="eyebrow">Previous crypto withdrawal flow</figcaption>
+          <ol class="journey-steps">
+            <li><strong>Select currency</strong></li>
+            <li>
+              <strong>Select network and withdrawal method</strong>
+              <span>01 · Fees unavailable</span>
+              <span>02 · Address Book redirect</span>
+            </li>
+            <li>
+              <strong>Enter withdrawal details</strong>
+              <span>01 · Fee appears</span>
+              <span>03 · Limited review</span>
+            </li>
+          </ol>
+        </figure>
         <ol class="problem-list">
           <li><div><h3>Fees appear after network selection</h3><p>Comparing fees requires going back to an earlier decision and repeating steps.</p></div></li>
           <li><div><h3>Address management can interrupt a withdrawal</h3><p>The management link can take users out of the flow, and its availability changes depending on whether they have saved addresses.</p></div></li>
@@ -70,30 +105,55 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
 
     <section id="flow" aria-labelledby="flow-heading">
       <h2 id="flow-heading">Redesigning the withdrawal flow</h2>
-      <p class="prose">We decided to bring the withdrawal steps together on one page so users could revisit a decision without losing the context of the transaction.</p>
-      <figure class="comparison">
-        <div class="comparison-grid">
-          <div class="comparison-panel">
-            <p class="eyebrow">Before</p>
-            <h3>Multi-page crypto flow</h3>
-            <ol class="flow-list">
-              <li>Select currency</li>
-              <li>Select network</li>
-              <li>Enter withdrawal details</li>
-            </ol>
-            <p class="caption">In my evaluation, going back to change the network returned me to Wallet.</p>
-          </div>
-          <div class="comparison-panel">
-            <p class="eyebrow">After</p>
-            <h3>Single-page flows</h3>
-            <h4>Crypto</h4>
-            <ol class="flow-list grouped">{cryptoSteps.map((step) => <li>{step}</li>)}</ol>
-            <h4>Fiat</h4>
-            <ol class="flow-list grouped">{fiatSteps.map((step) => <li>{step}</li>)}</ol>
+      <p class="prose">We brought the withdrawal steps together on one page so people could revisit earlier choices without going back through Wallet and losing their place. Crypto and fiat share the same three-step structure, with a destination step tailored to each type of transfer.</p>
+      <figure class="flow-comparison">
+        <figcaption class="caption">Schematic comparison of the withdrawal flows.</figcaption>
+        <div class="flow-stage">
+          <p class="eyebrow">Before</p>
+          <h3>Separate pages (Crypto)</h3>
+          <ol class="flow-pages" role="list">
+            {previousCryptoPages.map((page, index) => (
+              <li class="flow-page">
+                <span class="flow-page-label">Page {index + 1}</span>
+                <strong>{page}</strong>
+                {index < previousCryptoPages.length - 1 && <span class="flow-page-arrow" aria-hidden="true">→</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="flow-stage">
+          <p class="eyebrow">After</p>
+          <h3>Shared single-page structure</h3>
+          <div class="flow-screens">
+            {redesignedFlows.map(({ label, steps, destination }) => (
+              <div class="flow-screen">
+                <h4>{label}</h4>
+                <ol class="flow-screen-steps" role="list">
+                  {steps.map((step, index) => (
+                    <li class:list={{ 'flow-destination': index === 1 }}>
+                      <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
+                      <div>
+                        <strong>{step}</strong>
+                        {index === 1 && <p>{destination}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
         </div>
-        <figcaption class="caption">Simplified comparison of the previous crypto journey and the redesigned entry screens.</figcaption>
       </figure>
+      <h3 class="fiat-heading">Fiat payout destination</h3>
+      <div class="comparison decision-evidence fiat-evidence">
+        <WithdrawalEvidence label="Standard Bank Transfer" screenshots={[
+          {
+            file: 'fiat-payout-destination', width: 483, height: 333,
+            alt: 'Cash withdrawal form with USD selected and a bank account selector beneath Standard Bank Transfer',
+            caption: 'Select Payout Destination groups the payout method and bank account in the same step.',
+          },
+        ]} />
+      </div>
     </section>
 
     <section id="decisions" aria-labelledby="decisions-heading">
@@ -138,6 +198,7 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
         <h3>Keep address management within the flow</h3>
         <p class="prose">When I opened the address selector without a saved address, Manage Addresses took me to a separate Address Book page. With saved addresses, the selector offered no equivalent entry.</p>
         <p class="prose">The redesign puts Add New Address in the destination selector whether the list is empty or already has saved addresses. It opens a form over the withdrawal page, so people can add an address without navigating away.</p>
+        <p class="prose">People can still enter an address by scanning a QR code. The design also shows a verification step and a success message when adding a saved address.</p>
         <div class="comparison decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
@@ -176,8 +237,9 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
       <div class="decision">
         <p class="decision-label"><span>03</span> Error prevention</p>
         <h3>Support review before submission</h3>
+        <p class="prose">The previous flow gave people limited room to review the transaction as a whole. My Binance walkthrough showed how a network reminder and a final review could help people catch a mismatch before submitting.</p>
         <p class="prose">The redesign makes network compatibility guidance available in Withdrawal Details. The confirmation screen repeats the warning for the selected network, where people can check it against the destination address before sending funds.</p>
-        <p class="prose">The review also shows the amount being withdrawn, the network fee, and what the recipient will receive. A separate security screen handles email and two-factor authentication.</p>
+        <p class="prose">The confirmation shows the withdrawal amount, the fee, and what the recipient will receive. The additional review gives people a deliberate pause before they authorize a transfer. A separate security screen handles email and two-factor authentication.</p>
         <div class="comparison decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Network guidance" screenshots={[
@@ -206,13 +268,13 @@ const fiatSteps = ['Select Currency', 'Select Payout Destination', 'Set Withdraw
 
     <section id="outcome" aria-labelledby="outcome-heading">
       <h2 id="outcome-heading">Outcome &amp; next steps</h2>
-      <p class="prose">The January 2026 draft records proposal approval with minor copy adjustments and handoff preparation in progress.</p>
-      <p class="prose">An end-to-end walkthrough was planned. Completion rate, step drop-off, and backtracking are proposed post-launch measures.</p>
+      <p class="prose">By January 2026, the proposal had been approved with minor copy changes and was being prepared for handoff. The planned next step was an end-to-end walkthrough of the redesigned flows.</p>
+      <p class="prose">After launch, I would track withdrawal completion, where people drop out, and how often they return to an earlier choice. These measures would help distinguish problems finding the right option from problems completing the transaction.</p>
     </section>
 
     <section id="reflection" aria-labelledby="reflection-heading">
       <h2 id="reflection-heading">Reflection</h2>
-      <p class="prose">In a high-stakes flow, removing repeat navigation makes room for deliberate review. Fees and network requirements belong where users are making decisions. A final review serves a different purpose: checking the details of a transaction before committing to it.</p>
+      <p class="prose">The question I’d carry into another high-stakes flow is what someone needs to know before each decision. Showing fees while they compare networks saves a trip back through the flow. Showing the address, network, and net amount together gives them a reason to pause before sending.</p>
     </section>
   </Fragment>
 </ProjectLayout>

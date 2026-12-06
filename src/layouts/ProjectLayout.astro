@@ -6,7 +6,7 @@ interface Props {
   title: string;
   description: string;
   date: string;
-  meta: { role: string; collaboration?: string; scope: string };
+  meta: { role: string; collaboration?: string; scope: string; responsibilities?: string };
   sections: Record<string, string>;
   cover?: { src: string; width: number; height: number; alt?: string };
   id?: string;
@@ -30,10 +30,11 @@ const customContent = Astro.slots.has('custom-content');
       </slot>
     </div>
     <div class="project-meta-bar">
-      <dl class:list={['project-meta', { 'project-meta--two-fields': !meta.collaboration }]}>
+      <dl class:list={['project-meta', { 'project-meta--two-fields': !meta.collaboration && !meta.responsibilities }]}>
         <div><dt>Role</dt><dd>{meta.role}</dd></div>
         {meta.collaboration && <div><dt>Collaboration</dt><dd>{meta.collaboration}</dd></div>}
         <div><dt>Scope</dt><dd>{meta.scope}</dd></div>
+        {meta.responsibilities && <div><dt>Responsibilities</dt><dd>{meta.responsibilities}</dd></div>}
       </dl>
     </div>
 
