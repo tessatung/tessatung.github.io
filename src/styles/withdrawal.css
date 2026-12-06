@@ -13,24 +13,6 @@
 }
 .withdrawal .caption { color: #6f6f6f; font-size: 13px; line-height: 20px; }
 
-.withdrawal-hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2.5vw, 36px);
-  aspect-ratio: 2752 / 1040;
-  padding: clamp(18px, 3vw, 48px) 15%;
-  background: var(--withdrawal-wash);
-}
-.withdrawal-hero img {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--withdrawal-line);
-  border-radius: 8px;
-  background: #fff;
-}
-
 @media (min-width: 521px) {
   .withdrawal .project-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -136,8 +118,7 @@
   content: '';
 }
 .journey-return p { margin-top: 4px; color: var(--project-muted); }
-.withdrawal .project-prose .problem-list h3 { margin-bottom: 8px; font-size: 16px; }
-.problem-list p { color: var(--project-muted); }
+.withdrawal .project-prose .problem-list h3 { margin-bottom: 8px; }
 .problem-list li { padding-block: 28px; }
 .problem-list li + li { border-top: 1px solid var(--withdrawal-line); }
 .problem-list li::before { padding-top: 2px; }
@@ -235,7 +216,6 @@
   border: 1px solid var(--withdrawal-line);
   border-radius: 8px;
 }
-#flow .flow-comparison > figcaption { margin-top: 16px; }
 #flow .flow-stage {
   padding-block: 18px 24px;
   border-top: 1px solid var(--withdrawal-line);
@@ -244,13 +224,8 @@
 #flow .flow-stage > h3 { margin-bottom: 16px; }
 #flow .flow-stage + .flow-stage { padding-bottom: 0; }
 #flow .flow-stage:first-child { padding-top: 0; border-top: 0; }
-#flow .flow-pages,
-#flow .flow-screens {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
 #flow .flow-pages {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px;
 }
@@ -267,16 +242,13 @@
   background: #fff;
 }
 #flow .flow-page { position: relative; }
-#flow .flow-page-label,
-#flow .flow-screen h4 {
+#flow .flow-page-label {
   display: block;
   margin: 0;
   padding: 10px 16px;
   border-bottom: 1px solid var(--withdrawal-line);
   border-radius: 7px 7px 0 0;
   background: var(--withdrawal-wash);
-}
-#flow .flow-page-label {
   color: var(--project-muted);
   font-size: 13px;
   font-weight: 600;
@@ -296,7 +268,6 @@
   color: var(--project-muted);
   text-align: center;
 }
-#flow .flow-screen h4 { font-size: 16px; }
 #flow .flow-screen-steps { padding: 12px; }
 #flow .flow-screen-steps li {
   display: grid;
@@ -318,7 +289,6 @@
   font-weight: 600;
 }
 #flow .flow-destination {
-  min-block-size: 108px;
   border: 1px solid #ccdcec;
   border-radius: 5px;
   background: #f2f7fc;
@@ -331,9 +301,10 @@
 #flow .destination-evidence { max-width: var(--project-text-width); margin-inline: auto; }
 
 @media (max-width: 600px) {
-  #flow .flow-pages,
-  #flow .flow-screens { grid-template-columns: minmax(0, 1fr); }
-  #flow .flow-pages { gap: 28px; }
+  #flow .flow-pages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
   #flow .flow-page-arrow {
     inset-block-start: 100%;
     inset-inline-start: 50%;
@@ -341,36 +312,17 @@
     line-height: 28px;
     transform: translateX(-50%) rotate(90deg);
   }
-  #flow .flow-destination { min-block-size: 0; }
 }
 .decision { margin-top: 24px; }
 .decision + .decision { margin-top: clamp(48px, 7vw, 88px); }
 .withdrawal .project-prose .decision-copy h3 {
   margin-bottom: 10px;
-  font-size: clamp(18px, 2vw, 24px);
-}
-.decision-label {
-  display: flex;
-  align-items: baseline;
-  width: fit-content;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding: 4px 12px;
-  border: 1px solid var(--withdrawal-line);
-  border-radius: 999px;
-  background: var(--withdrawal-wash);
-  color: var(--project-muted);
-  font: 600 13px / 1.4 Raleway, sans-serif;
-}
-.decision-label span {
-  font-variant-numeric: lining-nums tabular-nums;
 }
 @media (max-width: 991px) {
   .comparison-panel { padding: 16px; }
   .problem-list li { padding-block: 24px; }
 }
 @media (max-width: 767px) {
-  .withdrawal-hero { aspect-ratio: auto; padding: 16px; }
   .comparison-grid,
   .journey-steps { grid-template-columns: minmax(0, 1fr); }
   .journey-arrow {

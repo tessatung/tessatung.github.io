@@ -127,7 +127,7 @@
   font-weight: 600;
   line-height: 1.2;
 }
-.project-content strong { color: #1a1a1a; font-weight: 600; }
+:is(.project-content, .project-prose) strong { color: #1a1a1a; font-weight: 600; }
 .project-content em {
   padding-inline: 4px;
   border: 1px solid #dadada;
@@ -138,6 +138,7 @@
 }
 .project-content figure {
   width: 100%;
+  max-width: var(--project-text-width);
   margin-bottom: 10px;
   padding-block: 20px;
 }

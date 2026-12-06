@@ -15,45 +15,35 @@ const sections = {
 };
 
 const previousCryptoPages = ['Select currency', 'Select network and withdrawal method', 'Enter withdrawal details'];
-const redesignedFlows = [
-  {
-    label: 'Crypto',
-    steps: ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'],
-    destination: 'Choose a network and wallet address.',
-  },
-  {
-    label: 'Fiat',
-    steps: ['Select Currency', 'Select Payout Destination', 'Set Withdrawal Amount'],
-    destination: 'Choose a payout method and, for Standard Bank Transfer, a bank account.',
-  },
-];
+const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'];
 ---
 
 <ProjectLayout
-  title="Fiat and Crypto Withdrawal Redesign"
-  description="A BTSE product design case study on consolidating fiat and crypto withdrawals into a single-page flow."
-  date="January 2026 · Fintech / Web3"
+  title="Crypto Withdrawal Redesign"
+  description="A BTSE product design case study on consolidating crypto withdrawals into a single-page flow."
+  date="January 2026"
+  cover={{
+    src: '/images/withdrawal/img-withdrawal-hero.webp',
+    width: 1360,
+    height: 580,
+    alt: 'Illustration of Bitcoin, Ethereum, and Solana coins moving through a withdrawal portal',
+  }}
   sections={sections}
   meta={{
     role: 'Product Designer',
     collaboration: '2 Product Designers',
-    scope: 'Fiat and crypto withdrawals',
+    scope: 'Crypto withdrawals',
     responsibilities: 'UX evaluation, flow design, interaction design, and UI design',
   }}
   id="withdrawal-top"
   class="withdrawal"
   animate={false}
 >
-  <div slot="cover" class="project-hero withdrawal-hero">
-    <img src="/images/withdrawal/cover-crypto.png" width="505" height="432" fetchpriority="high" alt="BTSE’s redesigned Crypto withdrawal screen with asset, destination and amount steps" />
-    <img src="/images/withdrawal/cover-cash.png" width="505" height="432" alt="BTSE’s redesigned Cash withdrawal screen with currency, payout destination and amount steps" />
-  </div>
-
   <Fragment slot="custom-content">
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Overview</h2>
       <p class="prose">BTSE's previous crypto withdrawal flow required users to navigate across multiple pages. Changing an earlier selection could mean starting the withdrawal over.</p>
-      <p class="prose">We redesigned fiat and crypto withdrawals into a single-page experience, allowing users to change earlier selections without leaving the page.</p>
+      <p class="prose">We redesigned crypto withdrawals into a single-page experience, allowing users to change earlier selections without leaving the page.</p>
       <p class="prose">I evaluated the existing experience, worked with another designer to define the redesign direction, and developed desktop and mobile design solutions.</p>
     </section>
 
@@ -118,12 +108,10 @@ const redesignedFlows = [
     <section id="flow" aria-labelledby="flow-heading">
       <h2 id="flow-heading">From multiple pages to a single page</h2>
       <p class="prose">We brought the withdrawal steps together on one page so users could change earlier selections without restarting the process.</p>
-      <p class="prose">Both fiat and crypto withdrawals follow the same three-step structure. The main difference is how users choose where to send their funds.</p>
-      <p class="prose">Crypto withdrawals require a network and wallet address, while fiat withdrawals require a payout method based on the selected currency.</p>
       <figure class="flow-comparison">
         <div class="flow-stage">
           <p class="eyebrow">Before</p>
-          <h3>Separate pages (Crypto)</h3>
+          <h3>Separate pages</h3>
           <ol class="flow-pages" role="list">
             {previousCryptoPages.map((page, index) => (
               <li class="flow-page">
@@ -136,41 +124,28 @@ const redesignedFlows = [
         </div>
         <div class="flow-stage">
           <p class="eyebrow">After</p>
-          <h3>One page, two withdrawal types</h3>
-          <div class="flow-screens">
-            {redesignedFlows.map(({ label, steps, destination }) => (
-              <div class="flow-screen">
-                <h4>{label}</h4>
-                <ol class="flow-screen-steps" role="list">
-                  {steps.map((step, index) => (
-                    <li class:list={{ 'flow-destination': index === 1 }}>
-                      <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
-                      <div>
-                        <strong>{step}</strong>
-                        {index === 1 && <p>{destination}</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
+          <h3>One page, three steps</h3>
+          <div class="flow-screen">
+            <ol class="flow-screen-steps" role="list">
+              {redesignedCryptoSteps.map((step, index) => (
+                <li class:list={{ 'flow-destination': index === 1 }}>
+                  <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
+                  <div>
+                    <strong>{step}</strong>
+                    {index === 1 && <p>Choose a network and wallet address.</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
-        <figcaption class="caption">Both withdrawal types follow the same three steps, with different destination options.</figcaption>
       </figure>
-      <div class="decision-evidence comparison-grid destination-evidence">
+      <div class="decision-evidence destination-evidence">
         <WithdrawalEvidence label="Crypto · Set Destination" screenshots={[
           {
             file: 'redesigned-network-selector', width: 356, height: 288,
             alt: 'Crypto withdrawal destination with the network selector expanded',
             caption: 'Choose a network in Set Destination.',
-          },
-        ]} />
-        <WithdrawalEvidence label="Fiat · Select Payout Destination" screenshots={[
-          {
-            file: 'fiat-payout-destination', width: 483, height: 333,
-            alt: 'Cash withdrawal form with USD selected and a bank account selector beneath Standard Bank Transfer',
-            caption: 'Standard Bank Transfer requires a bank account.',
           },
         ]} />
       </div>
@@ -180,7 +155,6 @@ const redesignedFlows = [
       <h2 id="decisions-heading">Key design decisions</h2>
       <div class="decision">
         <div class="decision-copy">
-          <p class="decision-label"><span>01</span> Network selection</p>
           <h3>Show withdrawal fees upfront</h3>
           <p class="prose">Previously, users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p>
           <p class="prose">I moved the fee information into the network selector so users can compare their options before choosing a network.</p>
@@ -215,7 +189,6 @@ const redesignedFlows = [
 
       <div class="decision">
         <div class="decision-copy">
-          <p class="decision-label"><span>02</span> Address management</p>
           <h3 id="address-management">Keep address management within the flow</h3>
           <p class="prose">Previously, adding or managing a wallet address could take users away from the withdrawal page. The available options also differed depending on whether users had saved addresses.</p>
           <p class="prose">The redesign puts Add New Address in the destination selector in both states. It opens a modal over the current withdrawal page, so users can add an address without navigating to Address Book.</p>
@@ -275,7 +248,6 @@ const redesignedFlows = [
 
       <div class="decision">
         <div class="decision-copy">
-          <p class="decision-label"><span>03</span> Transaction confirmation</p>
           <h3 id="withdrawal-confirmation">Review transaction details before submitting</h3>
           <p class="prose">Crypto withdrawals are generally irreversible once processed, making it important for users to check their transaction details before submitting.</p>
           <p class="prose">I introduced a confirmation step that allows users to review critical information before proceeding with the withdrawal.</p>
@@ -326,7 +298,7 @@ const redesignedFlows = [
 
     <section id="outcome" aria-labelledby="outcome-heading">
       <h2 id="outcome-heading">Outcome</h2>
-      <p class="prose">Both the redesigned fiat and crypto withdrawal experiences have been launched following approval from my manager and the business owner.</p>
+      <p class="prose">The redesigned crypto withdrawal experience launched following approval from my manager and the business owner.</p>
       <p class="prose">I delivered desktop and mobile designs, covering different interaction states and edge cases to support implementation.</p>
     </section>
 
