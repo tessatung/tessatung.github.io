@@ -6,10 +6,10 @@ import '../../styles/withdrawal.css';
 const sections = {
   overview: 'Overview',
   discovery: 'Discovery',
-  problems: 'Problems identified',
-  decisions: 'Key design decisions',
+  problems: 'Problems Identified',
+  decisions: 'Key Design Decisions',
   outcome: 'Outcome',
-  'measuring-success': 'Measuring success',
+  'measuring-success': 'Measuring Success',
   reflection: 'Reflection',
 };
 
@@ -30,9 +30,8 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
   sections={sections}
   meta={{
     role: 'Product Designer',
-    collaboration: '2 Product Designers',
     scope: 'Crypto withdrawals',
-    responsibilities: 'UX evaluation, flow design, interaction design, and UI design',
+    responsibilities: 'UX Evaluation, Flow Architecture, Interaction & UI Design',
   }}
   id="withdrawal-top"
   class="withdrawal"
@@ -42,34 +41,26 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading">Overview</h2>
       <p class="prose">BTSE's previous crypto withdrawal flow required users to navigate across multiple pages. Changing an earlier selection could mean starting the withdrawal over.</p>
-      <p class="prose">We redesigned crypto withdrawals into a single-page experience, allowing users to change earlier selections without leaving the page.</p>
-      <p class="prose">I evaluated the existing experience, worked with another designer to define the redesign direction, and developed desktop and mobile design solutions.</p>
+      <p class="prose">We redesigned fiat and crypto withdrawals into a single-page experience, making it easier for users to change their selections without leaving the page.</p>
+      <p class="prose">My role covered UX evaluation, flow redesign, interaction design, and UI design for both desktop and mobile.</p>
     </section>
 
     <section id="discovery" aria-labelledby="discovery-heading">
       <h2 id="discovery-heading">Discovery</h2>
-      <p class="prose">Another designer and I independently reviewed BTSE's withdrawal flow and compared it with Binance and OKX. We then combined our findings to identify three main usability problems.</p>
-      <ol class="research-flow project-media-block" aria-label="Discovery research process" role="list">
-        <li class="research-sources">
-          <ul class="research-inputs" aria-label="Research sources" role="list">
-            <li class="comparison-panel"><strong>Tessa</strong> — Independent review</li>
-            <li class="comparison-panel"><strong>Designer B</strong> — Independent review</li>
-            <li class="comparison-panel"><strong>Binance &amp; OKX</strong> — Competitor review</li>
-          </ul>
-          <span class="research-flow-arrow" aria-hidden="true">→</span>
-        </li>
-        <li class="comparison-panel">
-          <strong>Compare findings</strong>
-          <span class="research-flow-arrow" aria-hidden="true">→</span>
-        </li>
-        <li class="comparison-panel">
-          <strong>Three main problems</strong>
-        </li>
-      </ol>
+      <p class="prose">We reviewed BTSE’s existing withdrawal flow and compared it with Binance and OKX, focusing on how users make decisions and navigate between steps. Through this review, we identified three main usability problems.</p>
+      <figure class="project-media-block">
+        <img
+          src="/images/withdrawal/img-withdraw-1.png"
+          width="1424"
+          height="720"
+          alt="BTSE expert review identified 18 usability issues, and competitive analysis of Binance and OKX identified six gaps. Synthesizing both yielded 20 initial design opportunities."
+          loading="lazy"
+        />
+      </figure>
     </section>
 
     <section id="problems" aria-labelledby="problems-heading">
-      <h2 id="problems-heading">Problems identified</h2>
+      <h2 id="problems-heading">{sections.problems}</h2>
       <div>
         <div class="project-media-block">
           <figure class="problem-journey">
@@ -107,9 +98,8 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     </section>
 
     <section id="decisions" aria-labelledby="decisions-heading">
-      <h2 id="decisions-heading">Key design decisions</h2>
+      <h2 id="decisions-heading">{sections.decisions}</h2>
       <section id="flow" aria-labelledby="flow-heading">
-        <h3 id="flow-heading">From multiple pages to a single page</h3>
         <div class="project-media-block">
           <figure class="flow-comparison">
             <div class="flow-stage">
@@ -144,11 +134,13 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             </div>
           </figure>
         </div>
+        <h3 id="flow-heading">From multiple pages to a single page</h3>
         <p class="prose">We brought the withdrawal steps together on one page so users could change earlier selections without restarting the process.</p>
       </section>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <div class="case-spacer" aria-hidden="true"></div>
 
       <div class="decision project-content-group">
-        <h3>Show withdrawal fees upfront</h3>
         <div class="project-media-block decision-evidence network-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
@@ -175,12 +167,14 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             ]} />
           </div>
         </div>
+        <h3>Show withdrawal fees upfront</h3>
         <p class="prose">Previously, users could only see withdrawal fees after selecting a network. Comparing fees across networks required restarting the withdrawal process.</p>
         <p class="prose">I moved the fee information into the network selector so users can compare their options before choosing a network.</p>
       </div>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <div class="case-spacer" aria-hidden="true"></div>
 
       <div class="decision project-content-group">
-        <h3 id="address-management">Keep address management within the flow</h3>
         <div class="project-media-block decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
@@ -232,12 +226,14 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             },
           ]} />
         </div>
+        <h3 id="address-management">Keep address management within the flow</h3>
         <p class="prose">Previously, adding or managing a wallet address could take users away from the withdrawal page. The available options also differed depending on whether users had saved addresses.</p>
         <p class="prose">The redesign puts Add New Address in the destination selector in both states. It opens a modal over the current withdrawal page, so users can add an address without navigating to Address Book.</p>
       </div>
+      <div class="case-spacer" aria-hidden="true"></div>
+      <div class="case-spacer" aria-hidden="true"></div>
 
       <div class="decision project-content-group">
-        <h3 id="withdrawal-confirmation">Review transaction details before submitting</h3>
         <div class="project-media-block decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Network guidance" screenshots={[
@@ -278,6 +274,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
             },
           ]} />
         </div>
+        <h3 id="withdrawal-confirmation">Review transaction details before submitting</h3>
         <p class="prose">Crypto withdrawals are generally irreversible once processed, making it important for users to check their transaction details before submitting.</p>
         <p class="prose">I introduced a confirmation step that allows users to review critical information before proceeding with the withdrawal.</p>
         <p class="prose">While the redesigned flow removes unnecessary navigation, this additional step is designed to help prevent costly mistakes.</p>
@@ -291,7 +288,7 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     </section>
 
     <section id="measuring-success" aria-labelledby="measuring-success-heading">
-      <h2 id="measuring-success-heading">Measuring success</h2>
+      <h2 id="measuring-success-heading">{sections['measuring-success']}</h2>
       <p class="prose">Post-launch performance was not tracked. To understand whether the redesign solved the original problems, I would measure:</p>
       <ul>
         <li>Withdrawal completion rate</li>
