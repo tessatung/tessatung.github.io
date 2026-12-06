@@ -7,7 +7,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server prints the local preview URL. Use `pnpm build` to generate the static website in `dist/`.
+The dev server prints the local preview URL. Use `pnpm build` to generate the static website in `dist/`. Every push to `main` builds and deploys the site to GitHub Pages via `.github/workflows/deploy.yml`.
 
 - `src/pages/index.astro` controls the home page and its project cards.
 - `src/pages/project/` contains the individual case studies linked from the homepage.
