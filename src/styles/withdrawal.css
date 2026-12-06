@@ -1,5 +1,4 @@
 .withdrawal {
-  --project-body-width: var(--project-text-width);
   --withdrawal-line: #e8e9eb;
   --withdrawal-wash: #f7f7f7;
 }
@@ -58,8 +57,13 @@
   content: counter(step, decimal-leading-zero);
 }
 
-.withdrawal .project-prose section { margin-bottom: 80px; }
+.withdrawal .project-prose section { margin-bottom: clamp(56px, 7vw, 96px); }
 .withdrawal .project-prose section:last-child { margin-bottom: 0; }
+.withdrawal .project-prose section > :is(h2, .prose, .research-flow, .problem-panel, .fiat-heading, .fiat-evidence),
+.withdrawal .decision-copy {
+  max-width: var(--project-text-width);
+  margin-inline: auto;
+}
 .withdrawal .project-prose h2 { margin-bottom: 10px; }
 .withdrawal .project-prose h3 { margin-bottom: 6px; }
 .withdrawal .project-prose p + p { margin-top: 20px; }
@@ -68,7 +72,7 @@
 .comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: clamp(20px, 4vw, 48px);
 }
 .comparison-panel {
   padding: 20px;
@@ -134,18 +138,13 @@
 .problem-list li + li { border-top: 1px solid var(--withdrawal-line); }
 .problem-list li::before { padding-top: 2px; }
 
-.comparison {
-  margin: 24px 0 0;
-  padding: 22px;
-  border-radius: 6px;
-  background: var(--withdrawal-wash);
-}
 .comparison-panel .eyebrow { margin-bottom: 8px; }
-.comparison figcaption { margin-top: 12px; }
 .research-flow {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
   gap: 30px;
+  margin-block: 24px 0;
+  padding: 0;
   list-style: none;
 }
 .research-flow > li { position: relative; }
@@ -170,7 +169,13 @@
     transform: translateX(-50%) rotate(90deg);
   }
 }
-.decision-evidence figure + figure { margin-top: 20px; }
+.decision-evidence { margin-top: clamp(20px, 3.5vw, 36px); }
+.decision-evidence .comparison-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.decision-evidence figure + figure { margin-top: 24px; }
 .decision-evidence figure a {
   display: block;
   padding: 4px;
@@ -186,17 +191,23 @@
   pointer-events: none;
 }
 .decision-evidence figcaption { margin-top: 7px; }
-@media (min-width: 521px) {
+@media (min-width: 768px) {
   .network-evidence .comparison-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 }
-#flow .flow-comparison { margin-top: 24px; }
-#flow .flow-comparison > figcaption { margin-bottom: 14px; }
+#flow .flow-comparison {
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--withdrawal-line);
+  border-radius: 8px;
+}
+#flow .flow-comparison > figcaption { margin-bottom: 16px; }
 #flow .flow-stage {
   padding-block: 18px 24px;
   border-top: 1px solid var(--withdrawal-line);
 }
 #flow .flow-stage > .eyebrow { margin-bottom: 4px; }
 #flow .flow-stage > h3 { margin-bottom: 16px; }
+#flow .flow-stage:last-child { padding-bottom: 0; }
 #flow .flow-pages,
 #flow .flow-screens {
   display: grid;
@@ -280,7 +291,8 @@
   color: var(--project-muted);
   font-size: 14px;
 }
-#flow .fiat-heading { margin-top: 12px; }
+#flow .fiat-heading { margin-top: 32px; }
+#flow .fiat-evidence { margin-top: 12px; }
 #flow .fiat-evidence figure { max-width: 483px; }
 
 @media (max-width: 600px) {
@@ -296,7 +308,12 @@
   }
   #flow .flow-destination { min-block-size: 0; }
 }
-.decision { padding-block: 24px 30px; }
+.decision { margin-top: 24px; }
+.decision + .decision { margin-top: clamp(48px, 7vw, 88px); }
+.withdrawal .project-prose .decision-copy h3 {
+  margin-bottom: 10px;
+  font-size: clamp(18px, 2vw, 24px);
+}
 .decision-label {
   display: flex;
   align-items: baseline;
@@ -314,14 +331,13 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 @media (max-width: 991px) {
-  .comparison { padding: 14px; }
   .comparison-panel { padding: 16px; }
   .problem-panel { padding-inline: 22px; }
   .problem-list li { padding-block: 24px; }
 }
 @media (max-width: 767px) {
   .withdrawal-hero { aspect-ratio: auto; padding: 16px; }
-  .withdrawal .project-prose section { margin-bottom: 56px; }
+  .comparison-grid,
   .journey-steps { grid-template-columns: minmax(0, 1fr); }
   .journey-arrow {
     inset-block-start: 100%;
@@ -329,9 +345,6 @@
     line-height: 26px;
     transform: translateX(-50%) rotate(90deg);
   }
-}
-@media (max-width: 520px) {
-  .comparison-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
   .withdrawal { padding: 0; }

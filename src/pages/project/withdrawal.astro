@@ -58,7 +58,7 @@ const redesignedFlows = [
     <section id="discovery" aria-labelledby="discovery-heading">
       <h2 id="discovery-heading">Discovery</h2>
       <p class="prose">We examined where key information appeared in the withdrawal flow and which steps made it difficult to revisit a decision.</p>
-      <ol class="comparison research-flow" aria-label="Discovery research process" role="list">
+      <ol class="research-flow" aria-label="Discovery research process" role="list">
         <li class="comparison-panel">
           <h3>Evaluate independently</h3>
           <p><strong>Expert evaluation:</strong> Another designer and I each walked through BTSE’s withdrawal flow.</p>
@@ -158,7 +158,7 @@ const redesignedFlows = [
         </div>
       </figure>
       <h3 class="fiat-heading">Fiat payout destination</h3>
-      <div class="comparison decision-evidence fiat-evidence">
+      <div class="decision-evidence fiat-evidence">
         <WithdrawalEvidence label="Standard Bank Transfer" screenshots={[
           {
             file: 'fiat-payout-destination', width: 483, height: 333,
@@ -172,11 +172,13 @@ const redesignedFlows = [
     <section id="decisions" aria-labelledby="decisions-heading">
       <h2 id="decisions-heading">Key design decisions</h2>
       <div class="decision">
-        <p class="decision-label"><span>01</span> Decision support</p>
-        <h3>Enable network comparison before selection</h3>
-        <p class="prose">The old selector showed the available networks. To see a fee, I had to choose a network and open Withdrawal Details. Binance’s selector showed that the fee could be available at the point of choice.</p>
-        <p class="prose">The redesigned selector places a Network fee column alongside the network names in Set Destination. People can compare fees in the same list while checking which network their receiving wallet supports.</p>
-        <div class="comparison decision-evidence network-evidence">
+        <div class="decision-copy">
+          <p class="decision-label"><span>01</span> Decision support</p>
+          <h3>Enable network comparison before selection</h3>
+          <p class="prose">The old selector showed the available networks. To see a fee, I had to choose a network and open Withdrawal Details. Binance’s selector showed that the fee could be available at the point of choice.</p>
+          <p class="prose">The redesigned selector places a Network fee column alongside the network names in Set Destination. People can compare fees in the same list while checking which network their receiving wallet supports.</p>
+        </div>
+        <div class="decision-evidence network-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
               {
@@ -204,12 +206,14 @@ const redesignedFlows = [
       </div>
 
       <div class="decision">
-        <p class="decision-label"><span>02</span> Interaction continuity</p>
-        <h3>Keep address management within the flow</h3>
-        <p class="prose">When I opened the address selector without a saved address, Manage Addresses took me to a separate Address Book page. With saved addresses, the selector offered no equivalent entry.</p>
-        <p class="prose">The redesigned destination selector puts Add New Address in the same place in both states. The action opens a form over the withdrawal page, keeping the transaction in context while someone adds an address.</p>
-        <p class="prose">The form keeps QR scanning available alongside manual entry. The design also includes verification and a success message for saving the address.</p>
-        <div class="comparison decision-evidence">
+        <div class="decision-copy">
+          <p class="decision-label"><span>02</span> Interaction continuity</p>
+          <h3>Keep address management within the flow</h3>
+          <p class="prose">When I opened the address selector without a saved address, Manage Addresses took me to a separate Address Book page. With saved addresses, the selector offered no equivalent entry.</p>
+          <p class="prose">The redesigned destination selector puts Add New Address in the same place in both states. The action opens a form over the withdrawal page, keeping the transaction in context while someone adds an address.</p>
+          <p class="prose">The form keeps QR scanning available alongside manual entry. The design also includes verification and a success message for saving the address.</p>
+        </div>
+        <div class="decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Before" screenshots={[
               {
@@ -247,12 +251,14 @@ const redesignedFlows = [
       </div>
 
       <div class="decision">
-        <p class="decision-label"><span>03</span> Error prevention</p>
-        <h3>Support review before submission</h3>
-        <p class="prose">The previous flow gave people limited room to review the transaction as a whole. In my Binance walkthrough, I saw a network reminder and a dedicated review screen that gave people two chances to catch a mismatch.</p>
-        <p class="prose">Withdrawal Details explains network compatibility. The confirmation brings the selected network, destination address, fee and amount after fees together, with a warning specific to the selected network.</p>
-        <p class="prose">The review gives people a chance to catch a mismatch before funds are sent. Email verification and two-factor authentication have their own security screen.</p>
-        <div class="comparison decision-evidence">
+        <div class="decision-copy">
+          <p class="decision-label"><span>03</span> Error prevention</p>
+          <h3>Support review before submission</h3>
+          <p class="prose">The previous flow gave people limited room to review the transaction as a whole. In my Binance walkthrough, I saw a network reminder and a dedicated review screen that gave people two chances to catch a mismatch.</p>
+          <p class="prose">Withdrawal Details explains network compatibility. The confirmation brings the selected network, destination address, fee and amount after fees together, with a warning specific to the selected network.</p>
+          <p class="prose">The review gives people a chance to catch a mismatch before funds are sent. Email verification and two-factor authentication have their own security screen.</p>
+        </div>
+        <div class="decision-evidence">
           <div class="comparison-grid">
             <WithdrawalEvidence label="Network guidance" screenshots={[
               {
@@ -281,8 +287,8 @@ const redesignedFlows = [
 
     <section id="outcome" aria-labelledby="outcome-heading">
       <h2 id="outcome-heading">Outcome &amp; next steps</h2>
-      <p class="prose">By January 2026, the proposal had been approved with minor copy changes and was being prepared for handoff. The planned next step was an end-to-end walkthrough of the redesigned flows.</p>
-      <p class="prose">After launch, I would track withdrawal completion, where people drop out, and how often they return to an earlier choice. These measures would help distinguish problems finding the right option from problems completing the transaction.</p>
+      <p class="prose">As of January 2026, the proposal had been approved with minor copy changes and was being prepared for handoff. The planned next step was an end-to-end walkthrough. I would use it to check whether people could change a destination choice and review the transaction details before submitting in both flows.</p>
+      <p class="prose">After launch, I would track completion and drop-off by step separately for fiat and crypto. For crypto, I would also track how often people return to Wallet and restart a withdrawal within the same session, to see whether the interruption I encountered still occurs.</p>
     </section>
 
     <section id="reflection" aria-labelledby="reflection-heading">
