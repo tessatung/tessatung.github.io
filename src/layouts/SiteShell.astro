@@ -19,13 +19,12 @@ const isProd = import.meta.env.PROD;
     {isProd && (
       <>
         <!-- Google Tag Manager -->
+        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
         <script is:inline>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         </script>
-        <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
         <!-- End Google Tag Manager -->
       </>
     )}
@@ -35,9 +34,6 @@ const isProd = import.meta.env.PROD;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    {isProd && (
-      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    )}
     <a class="skip-link" href="#main">Skip to content</a>
     <header class:list={['site-header', { 'home-header': home }]}>
       <nav class="site-width site-nav" aria-label="Main">
