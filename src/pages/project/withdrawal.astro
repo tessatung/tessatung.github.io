@@ -13,8 +13,6 @@ const sections = {
   reflection: 'Reflection',
 };
 
-const previousCryptoPages = ['Select currency', 'Select network and withdrawal method', 'Enter withdrawal details'];
-const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdrawal Amount'];
 ---
 
 <ProjectLayout
@@ -66,11 +64,11 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
           <li>
             <div>
               <h3>Withdrawal fees appear too late</h3>
-              <p>On BTSE, users had to navigate through three pages and enter their withdrawal amount before seeing the fee. Binance displayed fees directly in the network selector on a single page.</p>
+              <p>Users could only see withdrawal fees after entering an amount on the third page. Comparing fees across networks required restarting the withdrawal process.</p>
             </div>
           </li>
-          <li><div><h3>Address management interrupts the withdrawal</h3><p>Adding or managing a wallet address could take users away from the withdrawal page. Access to address management also differed depending on whether users had saved addresses.</p></div></li>
-          <li><div><h3>Critical transaction details are easy to overlook</h3><p>Network requirements were easy to miss, and users had limited opportunities to review transaction details before submitting a withdrawal.</p></div></li>
+          <li><div><h3>Address management interrupts the withdrawal</h3><p>Adding or managing a wallet address could take users away from the withdrawal page. This interrupted the process and could cause users to lose their progress.</p></div></li>
+          <li><div><h3>Critical transaction details are easy to overlook</h3><p>Network requirements were easy to miss. Users also had limited opportunities to review transaction details before submitting a withdrawal.</p></div></li>
         </ol>
       </div>
     </section>
@@ -78,42 +76,19 @@ const redesignedCryptoSteps = ['Select Crypto', 'Set Destination', 'Set Withdraw
     <section id="decisions" aria-labelledby="decisions-heading">
       <h2 id="decisions-heading">{sections.decisions}</h2>
       <section id="flow" aria-labelledby="flow-heading">
-        <div class="project-media-block">
-          <figure class="flow-comparison">
-            <div class="flow-stage">
-              <p class="eyebrow">Before</p>
-              <h4>Separate pages</h4>
-              <ol class="flow-pages" role="list">
-                {previousCryptoPages.map((page, index) => (
-                  <li class="flow-page">
-                    <span class="flow-page-label">Page {index + 1}</span>
-                    <strong>{page}</strong>
-                    {index < previousCryptoPages.length - 1 && <span class="flow-page-arrow" aria-hidden="true">→</span>}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div class="flow-stage">
-              <p class="eyebrow">After</p>
-              <h4>One page, three steps</h4>
-              <div class="flow-screen">
-                <ol class="flow-screen-steps" role="list">
-                  {redesignedCryptoSteps.map((step, index) => (
-                    <li class:list={{ 'flow-destination': index === 1 }}>
-                      <span class="flow-step-number" aria-hidden="true">{index + 1}</span>
-                      <div>
-                        <strong>{step}</strong>
-                        {index === 1 && <p>Choose a network and wallet address.</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </figure>
-        </div>
+        <figure class="project-media-block">
+          <img
+            src="/images/withdrawal/img_withdraw_2.png"
+            width="1424"
+            height="1541"
+            alt="Before: withdrawal fees appeared on the third page, after entering an amount. After: the single-page flow shows fees beside each network in the selector."
+            loading="lazy"
+          />
+        </figure>
         <h3 id="flow-heading">From multiple pages to a single page</h3>
-        <p class="prose">We brought the withdrawal steps together on one page so users could change earlier selections without restarting the process.</p>
+        <p class="prose">BTSE required users to go through three pages before seeing withdrawal fees, while Binance displayed them directly in the network selector on a single page.</p>
+        <p class="prose">This comparison highlighted an opportunity to simplify the withdrawal flow and make important information available earlier.</p>
+        <p class="prose">We redesigned fiat and crypto withdrawals around a shared single-page structure, allowing users to revisit earlier selections without restarting the process.</p>
       </section>
       <div class="case-spacer" aria-hidden="true"></div>
       <div class="case-spacer" aria-hidden="true"></div>
