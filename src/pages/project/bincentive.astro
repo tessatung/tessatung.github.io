@@ -26,8 +26,14 @@ const sections = {
   <h2 id="overview">{sections.overview}</h2>
   <p>A design improvement project focused on optimizing the crypto wallet and earn experience, improving clarity of asset performance and interest calculation, and increasing user confidence in investment decisions.</p>
   <h2 id="problem">{sections.problem}</h2>
-  <figure>
-    <img src="/images/earn-problem.png" width="1424" height="308" alt="Users describe difficulty determining their exact profit and total interest across cryptocurrencies." loading="lazy" />
+  <figure class="earn-problem">
+    <div class="earn-problem-quotes">
+      <blockquote><p>“It's difficult for me to determine the exact amount of profit.”</p></blockquote>
+      <blockquote><p>“How do I know the total interest when I hold different cryptocurrencies?”</p></blockquote>
+    </div>
+    <div class="earn-problem-art">
+      <img src="/images/earn-problem.png" width="1424" height="308" alt="" loading="lazy" />
+    </div>
   </figure>
   <p>Users lacked clarity in asset performance and interest calculation, making it difficult to evaluate and allocate funds effectively. This lack of clarity made it difficult for users to evaluate returns and directly impacted their confidence in allocating assets.</p>
   <h2 id="approach">{sections.approach}</h2>
@@ -84,3 +90,40 @@ const sections = {
   <h2 id="reflection">{sections.reflection}</h2>
   <p>This project reinforced the importance of clarity in financial UX. In crypto products, small improvements in information transparency can significantly impact user trust and decision-making.</p>
 </ProjectLayout>
+
+<style>
+  .earn-problem {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+  .earn-problem-quotes {
+    display: grid;
+    gap: 16px;
+  }
+  .earn-problem-quotes blockquote {
+    margin: 0;
+    padding-inline-start: 14px;
+    border-inline-start: 4px solid #dedede;
+    font: italic 400 17px / 1.45 'Nunito Sans', sans-serif;
+  }
+  .earn-problem-quotes p { margin: 0; }
+  .earn-problem-art {
+    /* Show the rightmost 460 pixels of the original illustration. */
+    position: relative;
+    aspect-ratio: 460 / 308;
+    overflow: hidden;
+  }
+  .earn-problem-art img {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: calc(100% * 1424 / 460);
+    max-inline-size: none;
+  }
+  @media (max-width: 520px) {
+    .earn-problem { grid-template-columns: minmax(0, 1fr); }
+    .earn-problem-art { width: min(100%, 220px); justify-self: center; }
+  }
+</style>

@@ -13,7 +13,7 @@ const sections = {
 
 <ProjectLayout
   title="Design-to-Engineering Handoff"
-  description="How Tessa Tung redesigned asset delivery for white-label app projects."
+  description="How Tessa Tung redesigned the app asset handoff between design and engineering."
   date="April 2025"
   sections={sections}
   meta={{
@@ -24,17 +24,17 @@ const sections = {
   cover={{ src: '/images/handoff-hero.png', width: 2720, height: 1160 }}
 >
   <h2 id="overview">{sections.overview}</h2>
-  <p>This case describes how I identified and resolved a recurring delivery bottleneck in white-label app projects by redesigning the asset handoff system between design and engineering.</p>
-  <p>I worked closely with the app development team to understand their workflow constraints, explored alternative delivery models, and helped implement a scalable, automation-friendly solution. The result was a significant reduction in delivery time, fewer handoff errors, and a foundation that supported future white-label expansion.</p>
+  <p>I redesigned how designers handed off app assets to engineers to resolve a recurring delivery bottleneck.</p>
+  <p>I worked with the app development team to understand their workflow constraints, explore alternative delivery models, and implement a process that could be automated. The new process reduced delivery time and handoff errors and made it easier to support more app projects.</p>
   <h2 id="problem">{sections.problem}</h2>
-  <p>As white-label projects increased, I noticed a recurring issue in how design assets were delivered to engineering.</p>
+  <p>As the number of app projects grew, I noticed a recurring problem with how designers delivered assets to engineers.</p>
   <p>The standard workflow involved uploading finalized Figma files to Zeplin, then having engineers manually download assets page by page. In practice, this process was both slow and error-prone—especially under frequent requirement changes.</p>
   <figure>
     <img src="/images/handoff-previous.png" width="1916" height="652" alt="Original design-to-engineering asset delivery workflow" loading="lazy" />
   </figure>
   <p>From the design side, the overhead started even earlier:</p>
   <ul>
-    <li>each project required careful renaming of pages to avoid overwriting assets from other white-label apps</li>
+    <li>designers had to rename pages carefully to avoid overwriting assets from other apps</li>
     <li>assets had to be reorganized again after uploading to Zeplin</li>
     <li>multiple rounds of verification were needed to ensure nothing was missing</li>
   </ul>
@@ -53,13 +53,13 @@ const sections = {
   <p>This approach required more upfront structure—consistent file organization and naming—but made full automation possible. Engineers would no longer need to download assets page by page, and designers would no longer need to upload files to Zeplin.</p>
   <p>From a system perspective, this was a far more scalable direction.</p>
   <h2 id="moving-toward-a-concrete-solution">{sections['moving-toward-a-concrete-solution']}</h2>
-  <p>To validate this approach, I worked with engineers to audit asset usage in recent white-label projects—focusing on the images and icons replaced by each brand.</p>
-  <p>Based on this audit, we now have a clearer direction:</p>
+  <p>To validate this approach, I worked with engineers to audit how recent app projects used assets, focusing on images and icons that varied by brand.</p>
+  <p>The audit helped us define the next steps:</p>
   <ul>
     <li>Identify asset patterns that can be reused across projects</li>
     <li>Establish dedicated asset templates to make deliverables clearer</li>
-    <li>Defined a naming system aligned with engineering workflows</li>
-    <li>End-to-end validation of the entire workflow on active projects</li>
+    <li>Define a naming system aligned with engineering workflows</li>
+    <li>Validate the full workflow on active projects</li>
   </ul>
   <h3 id="template">Dedicated Assets Template</h3>
   <p>I created a dedicated asset template in Figma covering both images and icons.</p>
@@ -87,6 +87,4 @@ const sections = {
     <li>Design eliminated the need to prepare and upload delivery files to Zeplin, saving at least 3 hours per project</li>
     <li>The shared asset template reduced back-and-forth communication and prevented missing or duplicated assets by making asset ownership explicit</li>
   </ul>
-  <h3>Business Impact</h3>
-  <p>The redesigned asset delivery system supported the broader goal of faster, more predictable white-label app launches, <em>enabling the team to deliver standardized apps within a single day.</em></p>
 </ProjectLayout>
