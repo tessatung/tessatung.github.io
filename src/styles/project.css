@@ -192,18 +192,13 @@
   .project-body { display: block; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .project-intro.is-entering {
-    animation: project-slide-in 1s cubic-bezier(.165, .84, .44, 1) 60ms backwards;
-  }
-  .project-content.is-entering {
-    animation: project-fade-in 1s cubic-bezier(.165, .84, .44, 1) 120ms backwards;
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-project-entrance] > .project-intro,
+  [data-project-entrance] > .project-body > .project-story {
+    animation: project-fade-in 240ms ease-out;
   }
 }
 
-@keyframes project-slide-in {
-  from { opacity: 0; transform: translateY(100px); }
-}
 @keyframes project-fade-in {
   from { opacity: 0; }
 }

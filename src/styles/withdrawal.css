@@ -2,6 +2,12 @@
   --withdrawal-line: #e8e9eb;
   --withdrawal-wash: #f7f7f7;
 }
+.withdrawal .project-hero {
+  aspect-ratio: 1360 / 580;
+  padding-inline: 10.1095%;
+  object-fit: contain;
+  background: #f9f9f9;
+}
 .withdrawal .eyebrow {
   color: var(--project-muted);
   font: 600 14px / 1.4 Raleway, sans-serif;
