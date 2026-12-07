@@ -199,9 +199,13 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
   a.project:hover { border-color: #e8e9eb; }
   .earn, .investnft, .worca { --image-width: 1fr; }
   .earn { --copy-width: 44%; --card-gap: 32px; }
-  .investnft { --copy-width: 40%; --image-scale: .95; }
+  .investnft {
+    --copy-width: 40%;
+    --image-scale: .95;
+  }
   .handoff { --image-scale: .92; }
   .worca { --copy-width: 43%; --card-gap: 32px; }
+  .investnft, .worca { grid-template-rows: minmax(0, 1fr); }
   .project-copy { padding-bottom: 8px; }
   .project-type {
     display: inline-block;
@@ -237,7 +241,10 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     overflow: visible;
     scale: var(--image-scale, 1);
   }
-  .investnft .project-image img {
+  :is(.investnft, .worca) .project-image img {
+    inset-block-start: auto;
+    inset-block-end: 0;
+    object-fit: contain;
     object-position: center bottom;
     transform-origin: center bottom;
   }
@@ -306,7 +313,10 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     }
     .project-image { flex: 1; }
     .project-image img { object-position: center top; }
-    .investnft .project-image img { object-fit: contain; }
+    :is(.investnft, .worca) .project-image img {
+      height: auto;
+      max-height: 100%;
+    }
     .rtl .project-image {
       flex: none;
       width: min(100%, 250px);
