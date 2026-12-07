@@ -30,11 +30,13 @@ const customContent = Astro.slots.has('custom-content');
       </slot>
     </div>
     <div class="project-meta-bar">
-      <dl class:list={['project-meta', { 'project-meta--two-fields': !meta.collaboration && !meta.responsibilities }]}>
+      <dl class:list={['project-meta', {
+        'project-meta--two-fields': !meta.collaboration && !meta.responsibilities,
+      }]}>
         <div><dt>Role</dt><dd>{meta.role}</dd></div>
-        {meta.collaboration && <div><dt>Collaboration</dt><dd>{meta.collaboration}</dd></div>}
-        <div><dt>Scope</dt><dd>{meta.scope}</dd></div>
-        {meta.responsibilities && <div><dt>Responsibilities</dt><dd>{meta.responsibilities}</dd></div>}
+        <div class="project-meta-scope"><dt>Scope</dt><dd>{meta.scope}</dd></div>
+        {meta.responsibilities && <div class="project-meta-responsibilities"><dt>Responsibilities</dt><dd>{meta.responsibilities}</dd></div>}
+        {meta.collaboration && <div class="project-meta-collaboration"><dt>Collaboration</dt><dd>{meta.collaboration}</dd></div>}
       </dl>
     </div>
 

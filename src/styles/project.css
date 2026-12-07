@@ -33,14 +33,29 @@
 .project-meta {
   grid-column: text-start / cover-end;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin: 0;
   padding-block: 40px;
 }
-.project-meta--two-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.project-meta-collaboration { grid-column: 1 / -1; }
 .project-meta dt { color: #3a3939; font: 600 14px / 1.4 Raleway, sans-serif; }
 .project-meta dd { margin: 6px 0 0; color: var(--project-muted); font-size: 15px; }
+
+@media (min-width: 992px) {
+  .project-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.8fr);
+    column-gap: 36px;
+  }
+  .investnft .project-meta-scope dd { white-space: nowrap; }
+  .project-meta-responsibilities {
+    justify-self: end;
+    max-inline-size: 100%;
+  }
+}
+@media (min-width: 521px) {
+  .project-meta--two-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+}
 
 .project-body {
   margin-inline: var(--project-body-inset);
@@ -150,6 +165,10 @@
   margin-bottom: 10px;
   padding-block: 20px;
 }
+.project-content > figure:has(+ h3),
+.project-prose .project-media-block:has(+ h3) {
+  padding-block-end: 0;
+}
 .project-content figure img { width: 100%; }
 .project-content .detail-figure { width: 60%; padding-bottom: 0; }
 .project-content figcaption {
@@ -171,7 +190,6 @@
 @media (max-width: 991px) {
   .project-page { --project-anchor-offset: 76px; }
   .project-heading h1 { font-size: 40px; }
-  .project-meta { gap: 16px; }
   .project-body { padding-block: 48px 100px; }
   :is(.project-content, .project-prose) h2 { font-size: 1.4rem; }
 }

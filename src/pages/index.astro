@@ -125,7 +125,7 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     font-family: 'Homepage Raleway';
     src: url('/fonts/raleway.woff2') format('woff2');
     font-weight: 400 700;
-    font-display: optional;
+    font-display: block;
   }
   @font-face {
     font-family: 'Homepage Nunito Sans';
@@ -199,7 +199,8 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
   a.project:hover { border-color: #e8e9eb; }
   .earn, .investnft, .worca { --image-width: 1fr; }
   .earn { --copy-width: 44%; --card-gap: 32px; }
-  .investnft { --copy-width: 40%; }
+  .investnft { --copy-width: 40%; --image-scale: .95; }
+  .handoff { --image-scale: .92; }
   .worca { --copy-width: 43%; --card-gap: 32px; }
   .project-copy { padding-bottom: 8px; }
   .project-type {
@@ -234,7 +235,15 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     height: 100%;
     object-fit: cover;
     overflow: visible;
+    scale: var(--image-scale, 1);
   }
+  .investnft .project-image img {
+    object-position: center bottom;
+    transform-origin: center bottom;
+    translate: -10px;
+  }
+  .worca .project-image img { translate: -20px; }
+  .handoff .project-image img { translate: -16px; }
   .withdrawal-card .project-image img {
     inset: -36% auto auto calc(-36% - 18px);
     width: 172%;
@@ -243,7 +252,7 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     object-fit: contain;
     object-position: center;
   }
-  .rtl { --copy-width: 46%; --image-width: 1fr; padding-inline-end: 20px; cursor: not-allowed; }
+  .rtl { --copy-width: 46%; --image-width: 1fr; --image-scale: 1.5939; padding-inline-end: 20px; cursor: not-allowed; }
   .rtl .project-image {
     align-self: center;
     width: 100%;
@@ -255,9 +264,10 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     height: 90%;
     object-fit: contain;
     object-position: center;
-    transform: translateX(-10px) scale(1.5939);
+    translate: -10px;
   }
   .project-lock {
+    color: #858585;
     width: .72em;
     height: .72em;
     margin-inline-start: .2em;
@@ -305,6 +315,10 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     .greeting { margin-bottom: 20px; }
     .project { block-size: 440px; padding: 20px 20px 0; }
     .project h2 { font-size: 24px; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-image img { transition: scale 180ms ease-out; }
+    .project:hover .project-image img { scale: calc(var(--image-scale, 1) * 1.05); }
   }
   @media (prefers-reduced-motion: reduce) {
     .project { transition: none; }

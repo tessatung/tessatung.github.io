@@ -14,13 +14,6 @@
 }
 .withdrawal .caption { color: #6f6f6f; font-size: 13px; line-height: 20px; }
 
-@media (min-width: 521px) {
-  .withdrawal .project-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 992px) {
-  .withdrawal .project-meta { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.8fr); }
-}
-
 .problem-list {
   counter-reset: step;
   list-style: none;
@@ -132,10 +125,6 @@
   padding: clamp(11px, 2.25cqi, 32px) clamp(12px, 2cqi, 28px);
   border-color: var(--discovery-connector);
   background: #f6f6fc;
-}
-
-.withdrawal #decisions .project-media-block:has(+ h3) {
-  padding-block-end: 0;
 }
 
 .comparison-grid {
