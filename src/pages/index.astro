@@ -240,12 +240,9 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
   .investnft .project-image img {
     object-position: center bottom;
     transform-origin: center bottom;
-    translate: -10px;
   }
-  .worca .project-image img { translate: -20px; }
-  .handoff .project-image img { translate: -16px; }
   .withdrawal-card .project-image img {
-    inset: -36% auto auto calc(-36% - 18px);
+    inset: -36% auto auto -36%;
     width: 172%;
     height: 172%;
     max-inline-size: none;
@@ -264,7 +261,6 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     height: 90%;
     object-fit: contain;
     object-position: center;
-    translate: -10px;
   }
   .project-lock {
     color: #858585;
@@ -278,6 +274,13 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     .project-type { font-size: .83vw; }
     .project h2 { font-size: 1.95vw; }
     .project-summary { font-size: 1.1vw; }
+  }
+  @media (min-width: 768px) {
+    .investnft .project-image img,
+    .rtl .project-image img { translate: -10px; }
+    .handoff .project-image img { translate: -16px; }
+    .withdrawal-card .project-image img { translate: -18px; }
+    .worca .project-image img { translate: -20px; }
   }
   @media (min-width: 992px) and (max-width: 1199px) {
     .project { padding-inline: 20px 0; }
@@ -303,6 +306,7 @@ const rows = [projects.slice(0, 2), projects.slice(2, 4), projects.slice(4)];
     }
     .project-image { flex: 1; }
     .project-image img { object-position: center top; }
+    .investnft .project-image img { object-fit: contain; }
     .rtl .project-image {
       flex: none;
       width: min(100%, 250px);
